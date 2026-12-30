@@ -1,0 +1,2662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Beau Moore — Field Companion</title>
+  <meta name="theme-color" content="#FAF8F4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <!-- Minimal Daytime Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF8F4'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%239C6E3B' stroke-opacity='0.55' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%231A1918' font-family='Georgia,serif' font-size='26' letter-spacing='1'%3EBM%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F4',
+            card: '#FFFFFF',
+            subtle: '#F3F0EA',
+            line: '#E6E2DA',
+            lineStrong: '#D5CFC3',
+            ink: '#1A1918',
+            muted: '#6E6A63',
+            bronze: '#9C6E3B',
+            bronzeSoft: '#F5EDE2',
+            sage: '#2E6B55',
+            sageSoft: '#EAF4F0',
+            terra: '#B2453B',
+            terraSoft: '#FBEEEC',
+            amberTone: '#A36A1B',
+            amberSoft: '#FDF5E6'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #FAF8F4;
+      color: #1A1918;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF8F4; }
+    ::-webkit-scrollbar-thumb { background: #D8D3C9; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9C6E3B; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-enter {
+      animation: modalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink min-h-screen flex flex-col selection:bg-bronze/20 selection:text-ink">
+
+  <!-- ==================== DAYTIME FIELD HEADER ==================== -->
+  <header class="sticky top-0 z-30 bg-paper/92 backdrop-blur-md border-b border-line">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-card border border-line flex items-center justify-center font-serif text-lg tracking-wider text-ink shrink-0">
+          BM
+        </div>
+        <div class="min-w-0">
+          <div class="font-serif text-xl sm:text-2xl leading-none tracking-tight text-ink truncate">
+            Field Companion
+          </div>
+          <div class="text-[11px] text-muted mt-0.5 truncate">
+            Poses · Shot Structure · Cues · Street Eye
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" onclick="openQrModal('insta')" class="inline-flex items-center gap-1 text-xs font-medium text-bronze bg-bronzeSoft hover:bg-bronze/15 border border-bronze/25 rounded-xl px-2.5 sm:px-3 py-2 transition-colors" title="Show My QR Code">
+          <span>QR</span>
+        </button>
+        <a href="https://beaumoorephotography.com.au/?admin" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-muted hover:text-ink bg-card hover:bg-subtle border border-line rounded-xl px-3 py-2 transition-colors">
+          <span>Admin</span><span class="text-[10px]">↗</span>
+        </a>
+        <button type="button" onclick="openModal('syncModal')" class="inline-flex items-center gap-1.5 text-xs font-medium text-ink bg-card hover:bg-subtle border border-line rounded-xl px-2.5 sm:px-3 py-2 transition-colors">
+          <span id="syncDot" class="w-2 h-2 rounded-full bg-amberTone"></span>
+          <span id="syncBtnLabel" class="hidden sm:inline">Sync &amp; Media</span>
+          <span class="sm:hidden">Sync</span>
+        </button>
+        <button type="button" onclick="openModal('backupModal')" class="hidden md:inline-flex items-center text-xs font-medium text-muted hover:text-ink bg-card hover:bg-subtle border border-line rounded-xl px-3 py-2 transition-colors">
+          Backup
+        </button>
+      </div>
+    </div>
+
+    <!-- 4-Tab Field Navigation -->
+    <div class="border-t border-line/70 bg-paper/95">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 overflow-x-auto no-scrollbar">
+        <nav class="flex items-center gap-1 sm:gap-2 py-2 min-w-max">
+          <button type="button" onclick="switchTab('shoot')" id="tabBtn-shoot" class="px-3.5 py-2 rounded-xl text-xs font-medium transition-all flex items-center gap-1.5">
+            <span>Active Shoot</span>
+            <span id="navDeckCount" class="text-[10px] px-1.5 py-0.5 rounded-full bg-bronzeSoft text-bronze font-semibold">0</span>
+          </button>
+          <button type="button" onclick="switchTab('vault')" id="tabBtn-vault" class="px-3.5 py-2 rounded-xl text-xs font-medium transition-all">Pose Vault</button>
+          <button type="button" onclick="switchTab('cues')" id="tabBtn-cues" class="px-3.5 py-2 rounded-xl text-xs font-medium transition-all">Ease &amp; Cues</button>
+          <button type="button" onclick="switchTab('street')" id="tabBtn-street" class="px-3.5 py-2 rounded-xl text-xs font-medium transition-all">Street &amp; Concepts</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+    <!-- ==================== TAB 1: ACTIVE SHOOT MODE ==================== -->
+    <section id="pane-shoot" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-bronze font-medium mb-1">Live On-Location Deck</p>
+          <h1 class="font-serif text-3xl sm:text-4xl font-medium text-ink leading-tight">Active Shoot</h1>
+          <p class="text-xs sm:text-sm text-muted mt-1">Load a preset or pick poses from your Vault. Check shots off one-handed while keeping wide, medium, close-up, and detail frames balanced.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openDeckPickerModal()" class="bg-ink hover:bg-ink/90 text-paper text-xs font-medium px-4 py-2.5 rounded-xl transition-colors">
+            + Pick Poses
+          </button>
+          <button type="button" onclick="resetActiveDeckChecks()" class="bg-card hover:bg-subtle border border-line text-muted hover:text-ink text-xs font-medium px-3.5 py-2.5 rounded-xl transition-colors">
+            Reset Checks
+          </button>
+        </div>
+      </div>
+
+      <!-- 1-Tap Shoot Presets + Session Name -->
+      <div class="bg-card border border-line rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1">
+            <label for="activeShootLabel" class="block text-[10px] uppercase tracking-wider text-muted mb-1">Today’s Session / Client Name</label>
+            <input id="activeShootLabel" type="text" oninput="updateShootLabel(this.value)" placeholder="e.g. Sarah &amp; Tom — Shelly Beach Golden Hour" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 text-xs sm:text-sm text-ink focus:outline-none" />
+          </div>
+          <div class="sm:text-right shrink-0">
+            <div id="shootProgressText" class="font-serif text-2xl sm:text-3xl font-medium text-ink leading-none">0 / 0</div>
+            <div class="text-[11px] text-muted mt-0.5">Shots captured</div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-line flex flex-wrap items-center gap-1.5">
+          <span class="text-[10px] uppercase tracking-wider text-muted mr-1">Load Preset:</span>
+          <button type="button" onclick="applyShootPreset('couples')" class="text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-paper hover:bg-subtle border border-line text-ink transition-colors">60m Couples</button>
+          <button type="button" onclick="applyShootPreset('solo_dating')" class="text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-paper hover:bg-subtle border border-line text-ink transition-colors">30m Solo / Dating</button>
+          <button type="button" onclick="applyShootPreset('maternity')" class="text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-paper hover:bg-subtle border border-line text-ink transition-colors">Maternity</button>
+          <button type="button" onclick="applyShootPreset('street_trio')" class="text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-paper hover:bg-subtle border border-line text-ink transition-colors">60s Street Trio</button>
+          <button type="button" onclick="applyShootPreset('brand')" class="text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-paper hover:bg-subtle border border-line text-ink transition-colors">Founder / Cafe</button>
+          <button type="button" onclick="clearActiveDeck()" class="text-[11px] font-medium px-2.5 py-1.5 rounded-lg bg-paper hover:bg-terraSoft border border-line text-muted hover:text-terra transition-colors ml-auto">Clear Deck</button>
+        </div>
+      </div>
+
+      <!-- Storytelling Arc Balance Bar (Wide · Medium · Close-Up · Detail) -->
+      <div class="bg-card border border-line rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif text-xl font-medium text-ink">Storytelling Arc Balance</h2>
+            <p class="text-[11px] text-muted">A cinematic gallery mixes all four framing scales — tap any scale to filter today’s deck.</p>
+          </div>
+          <button type="button" id="shootScaleResetBtn" onclick="setShootScaleFilter('All')" class="hidden text-[11px] font-medium text-bronze hover:underline">Show All Scales</button>
+        </div>
+        <div id="storyArcGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      </div>
+
+      <!-- Optional Field Add-On Reminders -->
+      <div class="bg-card border border-line rounded-2xl p-4 sm:p-5 space-y-2.5">
+        <div class="text-[10px] uppercase tracking-[0.2em] font-semibold text-bronze">Today’s Add-On &amp; Gear Reminders</div>
+        <div id="shootAddonsRow" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- Active Shoot Deck List -->
+      <div id="activeShootList" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 2: POSE VAULT ==================== -->
+    <section id="pane-vault" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-bronze font-medium mb-1">Visual Reference Library</p>
+          <h1 class="font-serif text-3xl sm:text-4xl font-medium text-ink leading-tight">Pose Vault</h1>
+          <p class="text-xs sm:text-sm text-muted mt-1">Upload pose screenshots or past favourites via <code class="text-ink bg-subtle px-1.5 py-0.5 rounded text-[11px]">beaumoore-upload</code>, tag by subject and shot scale, and pair every look with a verbal cue.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openModal('bulkUploadModal')" class="bg-card hover:bg-subtle border border-line text-ink text-xs font-medium px-3.5 py-2.5 rounded-xl transition-colors">
+            Bulk Upload Photos
+          </button>
+          <button type="button" onclick="openPoseFormModal()" class="bg-ink hover:bg-ink/90 text-paper text-xs font-medium px-4 py-2.5 rounded-xl transition-colors">
+            + Add Pose
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="bg-card border border-line rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap gap-1.5" id="vaultSubjectPills"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2.5 border-t border-line">
+          <select id="vaultScaleFilter" onchange="renderVault()" class="bg-paper border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none">
+            <option value="All">All Shot Scales</option>
+            <option value="Wide / Landscape">Wide / Landscape</option>
+            <option value="Medium / Movement">Medium / Movement</option>
+            <option value="Close-Up">Close-Up</option>
+            <option value="Detail / Hands">Detail / Hands</option>
+          </select>
+          <select id="vaultVibeFilter" onchange="renderVault()" class="bg-paper border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none">
+            <option value="All">All Vibes</option>
+            <option value="Icebreaker">Icebreaker</option>
+            <option value="Playful / Motion">Playful / Motion</option>
+            <option value="Candid / Still">Candid / Still</option>
+            <option value="Intimate">Intimate</option>
+          </select>
+          <input id="vaultSearch" type="text" oninput="renderVault()" placeholder="Search title, verbal cue, hands, beach..." class="bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 text-xs text-ink placeholder-muted/70 focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- Pose Grid -->
+      <div id="vaultGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== TAB 3: EASE & CUES ==================== -->
+    <section id="pane-cues" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-bronze font-medium mb-1">Zero Awkward Posing</p>
+          <h1 class="font-serif text-3xl sm:text-4xl font-medium text-ink leading-tight">Putting Clients at Ease</h1>
+          <p class="text-xs sm:text-sm text-muted mt-1">Pocket verbal cues to kill camera tension in 60 seconds. Pin your go-to lines so they float to the top during shoots.</p>
+        </div>
+        <button type="button" onclick="openModal('addCueModal')" class="self-start sm:self-auto bg-ink hover:bg-ink/90 text-paper text-xs font-medium px-4 py-2.5 rounded-xl transition-colors">
+          + Add Custom Cue
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5" id="cueCategoryPills"></div>
+      <div id="cuesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: STREET EYE & CONCEPTS ==================== -->
+    <section id="pane-street" class="hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-bronze font-medium mb-1">Solo Walks &amp; Creative Sandbox</p>
+          <h1 class="font-serif text-3xl sm:text-4xl font-medium text-ink leading-tight">Street Eye &amp; Concepts</h1>
+          <p class="text-xs sm:text-sm text-muted mt-1">Visual patterns to watch for on walks, your 60-second stranger portrait trio, and an uploadable creative concept board.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="openStreetContactModal(false)" class="bg-ink hover:bg-ink/90 text-paper text-xs font-medium px-4 py-2.5 rounded-xl transition-colors">
+            + Log Person
+          </button>
+          <button type="button" onclick="openPocketScriptsModal()" class="bg-card hover:bg-subtle border border-line text-ink text-xs font-medium px-3.5 py-2.5 rounded-xl transition-colors">
+            Pocket Scripts
+          </button>
+          <button type="button" onclick="openFieldCheatModal()" class="bg-card hover:bg-subtle border border-line text-ink text-xs font-medium px-3.5 py-2.5 rounded-xl transition-colors">
+            Gear &amp; Rules
+          </button>
+          <button type="button" onclick="openConceptFormModal()" class="bg-card hover:bg-subtle border border-line text-muted hover:text-ink text-xs font-medium px-3.5 py-2.5 rounded-xl transition-colors">
+            + Concept
+          </button>
+        </div>
+      </div>
+
+      <!-- 60-Second Street Trio Tracker -->
+      <div class="bg-card border border-line rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.2em] font-semibold text-bronze">Walk Goal · Lean Kit Only (1 Body + 1 Prime · No Sydney Drone)</div>
+          <h2 class="font-serif text-2xl font-medium text-ink mt-0.5">Today’s Impromptu Street Trio</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2" id="streetTrioButtons"></div>
+      </div>
+
+      <!-- Street Contacts & Photo Delivery Log -->
+      <div class="bg-card border border-line rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-serif text-2xl font-medium text-ink">Street Contacts &amp; Photo Log</h2>
+              <span id="streetContactsCountPill" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-subtle text-muted">0 logged</span>
+            </div>
+            <p class="text-xs text-muted mt-0.5">Auto-stamps the exact time so you match camera frames fast — take 1 throwaway shot of your shoe between strangers as a divider.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="openStreetContactModal(true)" class="text-xs font-medium px-3 py-2 rounded-xl bg-bronzeSoft text-bronze border border-bronze/25 hover:bg-bronze/15 transition-colors">
+              Hand Phone to Them
+            </button>
+            <button type="button" onclick="openQrModal('insta')" class="text-xs font-medium px-3 py-2 rounded-xl bg-paper hover:bg-subtle border border-line text-ink transition-colors">
+              Show My QR
+            </button>
+            <a href="https://beaumoorephotography.com.au/?admin" target="_blank" rel="noopener" class="text-xs font-medium px-3 py-2 rounded-xl bg-paper hover:bg-subtle border border-line text-muted hover:text-ink transition-colors">
+              Upload in Admin ↗
+            </a>
+          </div>
+        </div>
+        <div id="streetContactsList" class="space-y-3"></div>
+      </div>
+
+      <!-- Things to Watch For (Street Eye Checklist) -->
+      <div class="bg-card border border-line rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif text-2xl font-medium text-ink">Things to Watch For (Street Eye)</h2>
+            <p class="text-xs text-muted mt-0.5">Tap any concept to read how to spot it and expose for it. Check them off as you hunt frames on a walk.</p>
+          </div>
+          <button type="button" onclick="resetStreetChecks()" class="text-[11px] text-muted hover:text-ink border border-line rounded-lg px-2.5 py-1">Reset Walk</button>
+        </div>
+        <div id="streetWatchGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Creative Concept Board (Uploadable Visual Moodboard) -->
+      <div class="space-y-3.5">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink">Creative Concept Board</h2>
+            <p class="text-xs text-muted mt-0.5">Store visual references, hobby-shoot ideas, lighting tests, and 35mm film experiments (Zorki-4K / Zenit / Portra / HP5).</p>
+          </div>
+          <select id="conceptStatusFilter" onchange="renderStreet()" class="bg-card border border-line rounded-xl px-3 py-1.5 text-xs text-ink focus:outline-none">
+            <option value="All">All Statuses</option>
+            <option value="Idea">Ideas</option>
+            <option value="Planned">Planned</option>
+            <option value="Shot">Shot</option>
+          </select>
+        </div>
+        <div id="conceptsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. FULL-SCREEN POSE VIEWER MODAL -->
+  <div id="poseDetailModal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeModal('poseDetailModal')">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-2xl shadow-2xl modal-enter my-auto overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-start justify-between gap-4 bg-paper/70">
+        <div>
+          <div id="pdMeta" class="text-[10px] uppercase tracking-[0.2em] font-semibold text-bronze">Couples · Wide / Landscape</div>
+          <h3 id="pdTitle" class="font-serif text-2xl sm:text-3xl font-medium text-ink leading-tight mt-0.5">Pose Title</h3>
+        </div>
+        <button type="button" onclick="closeModal('poseDetailModal')" class="w-8 h-8 rounded-full bg-card border border-line text-muted hover:text-ink shrink-0">✕</button>
+      </div>
+      <div id="pdBody" class="p-6 max-h-[72vh] overflow-y-auto space-y-5"></div>
+      <div id="pdFooter" class="px-6 py-4 border-t border-line bg-paper/50 flex flex-wrap items-center justify-between gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- 2. ADD / EDIT POSE MODAL (WITH beaumoore-upload PHOTO UPLOADER) -->
+  <div id="poseFormModal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeModal('poseFormModal')">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-lg shadow-2xl modal-enter my-auto overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-paper/70">
+        <h3 id="poseFormHeading" class="font-serif text-2xl font-medium text-ink">Add Pose to Vault</h3>
+        <button type="button" onclick="closeModal('poseFormModal')" class="w-8 h-8 rounded-full bg-card border border-line text-muted hover:text-ink">✕</button>
+      </div>
+      <form onsubmit="savePoseForm(event)" class="p-6 space-y-4 text-xs">
+        <input type="hidden" id="pfId" value="" />
+        <input type="hidden" id="pfImageUrl" value="" />
+        <input type="hidden" id="pfR2Path" value="" />
+
+        <!-- Photo Upload Preview Box -->
+        <div class="bg-paper border border-line rounded-xl p-3.5 flex items-center gap-4">
+          <div id="pfPreviewBox" class="w-20 h-24 rounded-lg bg-subtle border border-line overflow-hidden flex items-center justify-center text-[10px] text-muted text-center p-1 shrink-0">
+            No photo yet
+          </div>
+          <div class="flex-1 space-y-2">
+            <div class="text-xs font-medium text-ink">Reference Photo</div>
+            <p class="text-[11px] text-muted leading-snug">Uploads auto-optimised (1400px) through <code class="text-ink">beaumoore-upload</code> so it loads fast on 4G across phone &amp; laptop.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="bg-ink hover:bg-ink/90 text-paper text-[11px] font-medium px-3 py-1.5 rounded-lg cursor-pointer transition-colors">
+                Upload Photo
+                <input id="pfFileInput" type="file" accept="image/*" onchange="handleSinglePosePhotoSelect(event)" class="hidden" />
+              </label>
+              <button type="button" id="pfRemoveImgBtn" onclick="clearPoseFormPhoto()" class="hidden text-[11px] text-terra hover:underline">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Pose / Shot Name</label>
+          <input id="pfTitle" type="text" required placeholder="e.g. Barefoot Shoreline Walk (Wide)" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2.5 text-ink focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Subject</label>
+            <select id="pfSubject" class="w-full bg-paper border border-line rounded-xl px-3 py-2 text-ink focus:outline-none">
+              <option value="Couples">Couples</option>
+              <option value="Solo Women">Solo Women</option>
+              <option value="Solo Men / Dating">Solo Men / Dating</option>
+              <option value="Maternity">Maternity</option>
+              <option value="Founders & Brands">Founders &amp; Brands</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Shot Scale</label>
+            <select id="pfScale" class="w-full bg-paper border border-line rounded-xl px-3 py-2 text-ink focus:outline-none">
+              <option value="Wide / Landscape">Wide / Landscape</option>
+              <option value="Medium / Movement">Medium / Movement</option>
+              <option value="Close-Up">Close-Up</option>
+              <option value="Detail / Hands">Detail / Hands</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Vibe</label>
+            <select id="pfVibe" class="w-full bg-paper border border-line rounded-xl px-3 py-2 text-ink focus:outline-none">
+              <option value="Icebreaker">Icebreaker</option>
+              <option value="Playful / Motion">Playful / Motion</option>
+              <option value="Candid / Still">Candid / Still</option>
+              <option value="Intimate">Intimate</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Verbal Cue (What You Say Out Loud)</label>
+          <textarea id="pfCue" rows="2" required placeholder="e.g. Walk slowly along the water’s edge, bump shoulders, and look at whoever laughs first." class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 text-ink focus:outline-none resize-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Framing, Lens &amp; Light Tip (Optional)</label>
+          <textarea id="pfTip" rows="2" placeholder="e.g. 35mm low angle, leave 60% sky/headland negative space, backlit golden hour." class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 text-ink focus:outline-none resize-none"></textarea>
+        </div>
+
+        <label class="inline-flex items-center gap-2 text-xs text-ink cursor-pointer">
+          <input id="pfAddToDeck" type="checkbox" class="accent-bronze w-4 h-4 rounded" />
+          <span>Also add straight to Active Shoot deck</span>
+        </label>
+
+        <button type="submit" class="w-full bg-ink hover:bg-ink/90 text-paper font-medium py-3 rounded-xl transition-colors">Save Pose</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. BULK UPLOAD POSE PHOTOS MODAL -->
+  <div id="bulkUploadModal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('bulkUploadModal')">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-md shadow-2xl modal-enter overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-paper/70">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-bronze">Fast Library Import</span>
+          <h3 class="font-serif text-2xl font-medium text-ink">Bulk Upload Pose References</h3>
+        </div>
+        <button type="button" onclick="closeModal('bulkUploadModal')" class="w-8 h-8 rounded-full bg-card border border-line text-muted hover:text-ink">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs">
+        <p class="text-muted leading-relaxed">Pick default tags below, then select a batch of pose screenshots from your phone or Mac. You can edit individual cues afterwards.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <select id="bulkSubject" class="bg-paper border border-line rounded-xl px-2.5 py-2 text-ink focus:outline-none">
+            <option value="Couples">Couples</option>
+            <option value="Solo Women">Solo Women</option>
+            <option value="Solo Men / Dating">Solo Men / Dating</option>
+            <option value="Maternity">Maternity</option>
+            <option value="Founders & Brands">Founders &amp; Brands</option>
+          </select>
+          <select id="bulkScale" class="bg-paper border border-line rounded-xl px-2.5 py-2 text-ink focus:outline-none">
+            <option value="Medium / Movement">Medium / Movement</option>
+            <option value="Wide / Landscape">Wide / Landscape</option>
+            <option value="Close-Up">Close-Up</option>
+            <option value="Detail / Hands">Detail / Hands</option>
+          </select>
+          <select id="bulkVibe" class="bg-paper border border-line rounded-xl px-2.5 py-2 text-ink focus:outline-none">
+            <option value="Candid / Still">Candid / Still</option>
+            <option value="Icebreaker">Icebreaker</option>
+            <option value="Playful / Motion">Playful / Motion</option>
+            <option value="Intimate">Intimate</option>
+          </select>
+        </div>
+        <label class="block w-full bg-ink hover:bg-ink/90 text-paper font-medium text-center py-3 rounded-xl cursor-pointer transition-colors">
+          Choose Multiple Photos
+          <input type="file" multiple accept="image/*" onchange="handleBulkPoseUpload(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PICK POSES FOR ACTIVE SHOOT MODAL -->
+  <div id="deckPickerModal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeModal('deckPickerModal')">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-2xl shadow-2xl modal-enter my-auto overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-paper/70">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-bronze">Pre-Shoot Setup</span>
+          <h3 class="font-serif text-2xl font-medium text-ink">Select Poses for Today’s Shoot</h3>
+        </div>
+        <button type="button" onclick="closeModal('deckPickerModal')" class="w-8 h-8 rounded-full bg-card border border-line text-muted hover:text-ink">✕</button>
+      </div>
+      <div class="px-6 py-3 border-b border-line bg-paper/40 flex flex-wrap gap-2">
+        <select id="pickerSubject" onchange="renderDeckPickerList()" class="bg-card border border-line rounded-xl px-3 py-1.5 text-xs text-ink focus:outline-none">
+          <option value="All">All Subjects</option>
+          <option value="Couples">Couples</option>
+          <option value="Solo Women">Solo Women</option>
+          <option value="Solo Men / Dating">Solo Men / Dating</option>
+          <option value="Maternity">Maternity</option>
+          <option value="Founders & Brands">Founders &amp; Brands</option>
+        </select>
+        <select id="pickerScale" onchange="renderDeckPickerList()" class="bg-card border border-line rounded-xl px-3 py-1.5 text-xs text-ink focus:outline-none">
+          <option value="All">All Scales</option>
+          <option value="Wide / Landscape">Wide / Landscape</option>
+          <option value="Medium / Movement">Medium / Movement</option>
+          <option value="Close-Up">Close-Up</option>
+          <option value="Detail / Hands">Detail / Hands</option>
+        </select>
+      </div>
+      <div id="deckPickerList" class="p-6 max-h-[60vh] overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div class="px-6 py-4 border-t border-line bg-paper/50 flex justify-end">
+        <button type="button" onclick="closeModal('deckPickerModal')" class="bg-ink hover:bg-ink/90 text-paper text-xs font-medium px-5 py-2.5 rounded-xl">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. ADD CUSTOM CUE MODAL -->
+  <div id="addCueModal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('addCueModal')">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-md shadow-2xl modal-enter overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-paper/70">
+        <h3 class="font-serif text-2xl font-medium text-ink">Add Verbal Cue</h3>
+        <button type="button" onclick="closeModal('addCueModal')" class="w-8 h-8 rounded-full bg-card border border-line text-muted hover:text-ink">✕</button>
+      </div>
+      <form onsubmit="saveCustomCue(event)" class="p-6 space-y-4 text-xs">
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Situation</label>
+          <select id="newCueCat" class="w-full bg-paper border border-line rounded-xl px-3.5 py-2.5 text-ink focus:outline-none">
+            <option value="First 5 Mins">First 5 Mins</option>
+            <option value="Hands">Hands</option>
+            <option value="Nervous First-Timers">Nervous First-Timers</option>
+            <option value="Couples Flow">Couples Flow</option>
+            <option value="Solo & Dating">Solo &amp; Dating</option>
+            <option value="Details & Story">Details &amp; Story</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Short Label</label>
+          <input id="newCueTitle" type="text" required placeholder="e.g. The Drunk Walk" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2.5 text-ink focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Exact Words to Say</label>
+          <textarea id="newCueText" rows="3" required placeholder="What you actually say to put them at ease..." class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 text-ink focus:outline-none resize-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Why It Works (Optional)</label>
+          <input id="newCueWhy" type="text" placeholder="e.g. Breaks rigid posture instantly with real laughs" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 text-ink focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full bg-ink hover:bg-ink/90 text-paper font-medium py-3 rounded-xl">Save Cue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. ADD / EDIT CONCEPT MODAL (WITH beaumoore-upload PHOTO) -->
+  <div id="conceptFormModal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeModal('conceptFormModal')">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-lg shadow-2xl modal-enter my-auto overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-paper/70">
+        <h3 id="conceptFormHeading" class="font-serif text-2xl font-medium text-ink">Add Creative Concept</h3>
+        <button type="button" onclick="closeModal('conceptFormModal')" class="w-8 h-8 rounded-full bg-card border border-line text-muted hover:text-ink">✕</button>
+      </div>
+      <form onsubmit="saveConceptForm(event)" class="p-6 space-y-4 text-xs">
+        <input type="hidden" id="cfId" value="" />
+        <input type="hidden" id="cfImageUrl" value="" />
+        <input type="hidden" id="cfR2Path" value="" />
+
+        <div class="bg-paper border border-line rounded-xl p-3.5 flex items-center gap-4">
+          <div id="cfPreviewBox" class="w-20 h-20 rounded-lg bg-subtle border border-line overflow-hidden flex items-center justify-center text-[10px] text-muted text-center p-1 shrink-0">
+            No mood photo
+          </div>
+          <div class="flex-1 space-y-2">
+            <div class="text-xs font-medium text-ink">Visual Reference / Moodboard Photo</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="bg-ink hover:bg-ink/90 text-paper text-[11px] font-medium px-3 py-1.5 rounded-lg cursor-pointer">
+                Upload Photo
+                <input id="cfFileInput" type="file" accept="image/*" onchange="handleConceptPhotoSelect(event)" class="hidden" />
+              </label>
+              <button type="button" id="cfRemoveImgBtn" onclick="clearConceptFormPhoto()" class="hidden text-[11px] text-terra hover:underline">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2">
+            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Concept Title</label>
+            <input id="cfTitle" type="text" required placeholder="e.g. Rainy Surry Hills Neon &amp; Steam" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 text-ink focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Status</label>
+            <select id="cfStatus" class="w-full bg-paper border border-line rounded-xl px-3 py-2 text-ink focus:outline-none">
+              <option value="Idea">Idea</option>
+              <option value="Planned">Planned</option>
+              <option value="Shot">Shot</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Gear / Film Stock</label>
+            <input id="cfGear" type="text" placeholder="e.g. Sony a7 III 35mm / Zorki-4K HP5" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 text-ink focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Location / Light Window</label>
+            <input id="cfLocation" type="text" placeholder="e.g. Blue hour · V-Wall or Crown St" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 text-ink focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Concept Notes, Story &amp; Details to Capture</label>
+          <textarea id="cfNotes" rows="3" required placeholder="What story are you telling? Wide scene, textures, hands, movement..." class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 text-ink focus:outline-none resize-none"></textarea>
+        </div>
+
+        <button type="submit" class="w-full bg-ink hover:bg-ink/90 text-paper font-medium py-3 rounded-xl">Save Concept</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. UNIVERSAL GUIDE MODAL (STREET EYE / SCRIPTS) -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeModal('guideModal')">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-xl shadow-2xl modal-enter my-auto overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-start justify-between gap-4 bg-paper/70">
+        <div>
+          <span id="gmEyebrow" class="text-[10px] uppercase tracking-[0.2em] font-semibold text-bronze">Street Eye</span>
+          <h3 id="gmTitle" class="font-serif text-2xl sm:text-3xl font-medium text-ink mt-0.5">Title</h3>
+        </div>
+        <button type="button" onclick="closeModal('guideModal')" class="w-8 h-8 rounded-full bg-card border border-line text-muted hover:text-ink shrink-0">✕</button>
+      </div>
+      <div id="gmBody" class="p-6 max-h-[70vh] overflow-y-auto space-y-4 text-sm text-ink/90 leading-relaxed"></div>
+      <div class="px-6 py-4 border-t border-line bg-paper/50 flex justify-end">
+        <button type="button" onclick="closeModal('guideModal')" class="bg-ink hover:bg-ink/90 text-paper text-xs font-medium px-5 py-2.5 rounded-xl">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. CENTERED UPLOAD PROGRESS MODAL -->
+  <div id="uploadModal" class="hidden fixed inset-0 z-[70] bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-card border border-line rounded-2xl p-7 w-full max-w-sm text-center shadow-2xl modal-enter space-y-4">
+      <div class="w-12 h-12 rounded-full bg-bronzeSoft border border-bronze/30 flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6 text-bronze animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2.5"></circle>
+          <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+        </svg>
+      </div>
+      <div>
+        <div class="text-[10px] uppercase tracking-[0.22em] font-semibold text-bronze">Uploading Reference</div>
+        <h3 id="umTitle" class="font-serif text-2xl font-medium text-ink mt-0.5">Optimising Photo</h3>
+      </div>
+      <div class="bg-paper border border-line rounded-xl p-3.5 text-left space-y-2">
+        <div class="flex justify-between text-xs font-medium">
+          <span id="umCount" class="text-ink">1 of 1</span>
+          <span id="umPct" class="font-mono text-bronze">25%</span>
+        </div>
+        <div class="w-full h-2 bg-subtle rounded-full overflow-hidden">
+          <div id="umBar" class="h-full bg-bronze rounded-full transition-all duration-300" style="width:25%"></div>
+        </div>
+        <div id="umFile" class="text-[11px] font-mono text-muted truncate">Preparing...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. SYNC & MEDIA SETTINGS MODAL (SUPABASE + beaumoore-upload WORKER) -->
+  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeModal('syncModal')">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-md shadow-2xl modal-enter my-auto overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-paper/70">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-bronze">Cross-Device Connections</span>
+          <h3 class="font-serif text-2xl font-medium text-ink">Sync &amp; Photo Uploads</h3>
+        </div>
+        <button type="button" onclick="closeModal('syncModal')" class="w-8 h-8 rounded-full bg-card border border-line text-muted hover:text-ink">✕</button>
+      </div>
+      <div class="p-6 space-y-5 text-xs">
+        <!-- Cloudflare Worker Section -->
+        <div class="space-y-2.5">
+          <div class="text-[10px] uppercase tracking-wider font-semibold text-bronze">1. Reference Photo Uploads (beaumoore-upload)</div>
+          <p class="text-[11px] text-muted leading-relaxed">Same Worker &amp; <code class="text-ink">ADMIN_SECRET</code> as Studio Admin. Stores pose &amp; concept photos cleanly under <code class="text-ink">references/</code>.</p>
+          <input id="cfgWorkerUrl" type="url" placeholder="https://beaumoore-upload.beaus-c2f.workers.dev" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 font-mono text-ink focus:outline-none" />
+          <input id="cfgAdminSecret" type="password" placeholder="Paste Cloudflare ADMIN_SECRET (stays on this device)" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 text-ink focus:outline-none" />
+        </div>
+
+        <!-- Supabase Sync Section -->
+        <div class="space-y-2.5 pt-4 border-t border-line">
+          <div class="text-[10px] uppercase tracking-wider font-semibold text-bronze">2. Deck &amp; Cue Cloud Sync (Personal Supabase)</div>
+          <input id="cfgSupaUrl" type="url" placeholder="https://gddmuzdakwcfqsfhcexg.supabase.co" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 font-mono text-ink focus:outline-none" />
+          <input id="cfgSupaKey" type="password" placeholder="sb_publishable_..." class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 font-mono text-ink focus:outline-none" />
+          <input id="cfgRowId" type="text" placeholder="beaumoore_field_companion" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2 font-mono text-ink focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="saveDeviceConfig(); cloudPush(false)" class="bg-ink hover:bg-ink/90 text-paper font-medium py-2.5 rounded-xl">Save &amp; Push</button>
+          <button type="button" onclick="saveDeviceConfig(); cloudPull(false)" class="bg-paper hover:bg-subtle border border-line text-ink font-medium py-2.5 rounded-xl">Save &amp; Pull</button>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] text-muted pt-2 border-t border-line">
+          <span id="syncStatusNote">Not connected yet</span>
+          <span id="syncLastAt" class="font-mono text-[10px]">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. BACKUP MODAL -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('backupModal')">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-md shadow-2xl modal-enter overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-paper/70">
+        <h3 class="font-serif text-2xl font-medium text-ink">Backup &amp; Restore</h3>
+        <button type="button" onclick="closeModal('backupModal')" class="w-8 h-8 rounded-full bg-card border border-line text-muted hover:text-ink">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs">
+        <p class="text-muted leading-relaxed">Download a JSON backup of your Pose Vault, cues, active shoot deck, and concept board.</p>
+        <div class="flex flex-col gap-2.5">
+          <button type="button" onclick="exportBackup()" class="w-full bg-ink hover:bg-ink/90 text-paper font-medium py-3 rounded-xl">Download JSON Backup</button>
+          <label class="w-full bg-paper hover:bg-subtle border border-line text-ink font-medium py-3 rounded-xl text-center cursor-pointer">
+            Restore from JSON File
+            <input type="file" accept=".json,application/json" onchange="importBackup(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. LOG STREET CONTACT MODAL (LOCKED FULL-SCREEN GUEST MODE + PIN UNLOCK + POST-SUBMIT DETAILS) -->
+  <div id="streetContactModal" class="hidden fixed inset-0 z-[65] bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this && !scGuestLocked) closeModal('streetContactModal')">
+    <div id="scModalCard" class="bg-card border border-line rounded-2xl w-full max-w-md shadow-2xl modal-enter my-auto overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-paper/70">
+        <div>
+          <span id="scModalEyebrow" class="text-[10px] uppercase tracking-[0.2em] font-semibold text-bronze">Street Capture</span>
+          <h3 id="scModalTitle" class="font-serif text-2xl font-medium text-ink">Log Street Subject</h3>
+        </div>
+        <div id="scHeaderControls" class="flex items-center gap-2">
+          <button type="button" id="scModeToggleBtn" onclick="enterLockedGuestMode()" class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-bronzeSoft border border-bronze/25 text-bronze hover:bg-bronze/15">Lock Guest View</button>
+          <button type="button" id="scCloseXBtn" onclick="closeModal('streetContactModal')" class="w-8 h-8 rounded-full bg-card border border-line text-muted hover:text-ink">✕</button>
+        </div>
+      </div>
+
+      <!-- STEP A: CONTACT FORM (My View OR Locked Guest View) -->
+      <form id="scFormStep" onsubmit="saveStreetContact(event)" class="p-6 space-y-4 text-xs">
+        <p id="scGuestIntro" class="hidden text-xs sm:text-sm text-muted leading-relaxed bg-paper border border-line rounded-xl p-3.5">
+          Pop your name and best contact below — I’ll send your edited high-resolution portraits over tonight. <strong class="text-ink">— Beau Moore Photography</strong>
+        </p>
+
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">First Name (or Couple’s Names)</label>
+          <input id="scName" type="text" required placeholder="e.g. Mia or Alex &amp; Sam" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2.5 text-sm text-ink focus:outline-none" />
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-[10px] uppercase tracking-wider text-muted">Best Way to Send Photos</label>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="setScChannel('instagram')" id="scChanBtn-instagram" class="py-2 rounded-xl border text-xs font-medium transition-colors">Instagram @</button>
+            <button type="button" onclick="setScChannel('phone')" id="scChanBtn-phone" class="py-2 rounded-xl border text-xs font-medium transition-colors">Mobile SMS</button>
+            <button type="button" onclick="setScChannel('email')" id="scChanBtn-email" class="py-2 rounded-xl border text-xs font-medium transition-colors">Email</button>
+          </div>
+          <input id="scContact" type="text" required placeholder="@handle" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2.5 text-sm text-ink focus:outline-none" />
+        </div>
+
+        <label class="flex items-center gap-2.5 bg-paper border border-line rounded-xl px-3.5 py-2.5 cursor-pointer">
+          <input id="scReelOk" type="checkbox" checked class="accent-sage w-4 h-4 rounded" />
+          <span class="text-xs text-ink">Okay to share my portraits / short clip on <strong>@beaumoorephotography</strong></span>
+        </label>
+
+        <!-- Photographer-Only Fields (Hidden in Locked Guest View) -->
+        <div id="scPrivateFields" class="space-y-3 pt-2 border-t border-line">
+          <div class="text-[10px] uppercase tracking-wider font-semibold text-muted">Your Private Photo-Matching Notes</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Outfit / Visual Cue</label>
+              <input id="scLook" type="text" placeholder="e.g. green jacket, glasses" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3 py-2 text-ink focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Frame # / Filename (Optional)</label>
+              <input id="scFilename" type="text" placeholder="e.g. DSC04821 (add later)" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3 py-2 font-mono text-ink focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="scSubmitBtn" class="w-full bg-ink hover:bg-ink/90 text-paper font-medium text-xs uppercase tracking-wider py-3.5 rounded-xl transition-colors">
+          Save Contact &amp; Stamp Time
+        </button>
+
+        <!-- Discreet Photographer Exit Trigger (Only visible in Locked Guest Mode) -->
+        <div id="scGuestLockFooter" class="hidden pt-2 text-center">
+          <button type="button" onclick="openGuestPinUnlock('cancel')" class="text-[10px] text-muted/60 hover:text-muted tracking-wider uppercase select-none">
+            Beau Moore Photography · Unlock
+          </button>
+        </div>
+      </form>
+
+      <!-- STEP B: GUEST HANDBACK CONFIRMATION SCREEN (STAYS LOCKED UNTIL BEAU UNLOCKS) -->
+      <div id="scGuestThanksStep" class="hidden p-7 text-center space-y-5">
+        <div class="w-14 h-14 rounded-full bg-sageSoft border border-sage/35 text-sage flex items-center justify-center mx-auto">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <div class="space-y-1.5">
+          <p class="text-[10px] uppercase tracking-[0.24em] font-semibold text-sage">Details Received</p>
+          <h4 id="scThanksHeading" class="font-serif text-3xl font-medium text-ink">You’re All Set!</h4>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed max-w-xs mx-auto">
+            Thanks for stopping for a portrait! Your edited high-resolution photos are coming over tonight. <strong class="text-ink">Please hand the phone back to Beau.</strong>
+          </p>
+        </div>
+        <div class="pt-3 border-t border-line">
+          <button type="button" onclick="openGuestPinUnlock('details')" class="w-full bg-paper hover:bg-subtle border border-line text-muted hover:text-ink text-xs font-medium py-3 rounded-xl transition-colors">
+            🔒 Photographer Unlock → Add Visual Notes
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP C: STUDIO PIN UNLOCK PAD (PIN 5362 — PREVENTS STRANGER FROM ENTERING APP) -->
+      <div id="scPinUnlockStep" class="hidden p-6 text-center space-y-4">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-bronze">Studio PIN Required</p>
+          <h4 class="font-serif text-2xl font-medium text-ink mt-0.5">Unlock Photographer View</h4>
+        </div>
+        <input id="scUnlockPinInput" type="password" inputmode="numeric" maxlength="4" readonly placeholder="••••" class="w-full bg-paper border border-line rounded-xl py-3 text-center text-2xl font-mono tracking-[0.5em] text-ink focus:outline-none" />
+        <p id="scUnlockPinErr" class="hidden text-xs text-terra">Incorrect PIN</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="tapGuestUnlockDigit('1')" class="bg-paper hover:bg-subtle active:scale-95 border border-line rounded-xl py-3 text-lg font-medium text-ink">1</button>
+          <button type="button" onclick="tapGuestUnlockDigit('2')" class="bg-paper hover:bg-subtle active:scale-95 border border-line rounded-xl py-3 text-lg font-medium text-ink">2</button>
+          <button type="button" onclick="tapGuestUnlockDigit('3')" class="bg-paper hover:bg-subtle active:scale-95 border border-line rounded-xl py-3 text-lg font-medium text-ink">3</button>
+          <button type="button" onclick="tapGuestUnlockDigit('4')" class="bg-paper hover:bg-subtle active:scale-95 border border-line rounded-xl py-3 text-lg font-medium text-ink">4</button>
+          <button type="button" onclick="tapGuestUnlockDigit('5')" class="bg-paper hover:bg-subtle active:scale-95 border border-line rounded-xl py-3 text-lg font-medium text-ink">5</button>
+          <button type="button" onclick="tapGuestUnlockDigit('6')" class="bg-paper hover:bg-subtle active:scale-95 border border-line rounded-xl py-3 text-lg font-medium text-ink">6</button>
+          <button type="button" onclick="tapGuestUnlockDigit('7')" class="bg-paper hover:bg-subtle active:scale-95 border border-line rounded-xl py-3 text-lg font-medium text-ink">7</button>
+          <button type="button" onclick="tapGuestUnlockDigit('8')" class="bg-paper hover:bg-subtle active:scale-95 border border-line rounded-xl py-3 text-lg font-medium text-ink">8</button>
+          <button type="button" onclick="tapGuestUnlockDigit('9')" class="bg-paper hover:bg-subtle active:scale-95 border border-line rounded-xl py-3 text-lg font-medium text-ink">9</button>
+          <button type="button" onclick="cancelGuestPinUnlock()" class="bg-paper hover:bg-subtle border border-line rounded-xl py-3 text-xs font-medium text-muted">Back</button>
+          <button type="button" onclick="tapGuestUnlockDigit('0')" class="bg-paper hover:bg-subtle active:scale-95 border border-line rounded-xl py-3 text-lg font-medium text-ink">0</button>
+          <button type="button" onclick="clearGuestUnlockPin()" class="bg-paper hover:bg-subtle border border-line rounded-xl py-3 text-xs font-medium text-muted">CLR</button>
+        </div>
+      </div>
+
+      <!-- STEP D: POST-CAPTURE VISUAL DETAILS & FILENAME EDITOR (FOR BEAU RIGHT AFTER HANDBACK) -->
+      <form id="scPostDetailsStep" onsubmit="savePostCaptureDetails(event)" class="hidden p-6 space-y-4 text-xs">
+        <div class="bg-paper border border-line rounded-xl p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-sage">Saved Contact</div>
+            <div id="scPostSummary" class="text-sm font-semibold text-ink mt-0.5">Name · @handle</div>
+          </div>
+          <span id="scPostTime" class="text-[10px] font-mono text-muted"></span>
+        </div>
+
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Visual Details / Outfit Cue (For Matching Later)</label>
+          <input id="scPostLook" type="text" placeholder="e.g. olive jacket, round glasses, red scarf, dog..." class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2.5 text-sm text-ink focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">Frame # / Filename (Optional — Can Add Later)</label>
+          <input id="scPostFilename" type="text" placeholder="e.g. DSC04821 – DSC04825" class="w-full bg-paper border border-line focus:border-bronze rounded-xl px-3.5 py-2.5 text-sm font-mono text-ink focus:outline-none" />
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" onclick="finishPostCaptureDetails(true)" class="flex-1 bg-paper hover:bg-subtle border border-line text-muted hover:text-ink font-medium py-3 rounded-xl transition-colors">Skip for Now</button>
+          <button type="submit" class="flex-1 bg-ink hover:bg-ink/90 text-paper font-medium py-3 rounded-xl transition-colors">Save Details</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 12. MY QR CARD MODAL (INSTANT CREDIBILITY ON THE STREET) -->
+  <div id="qrCardModal" class="hidden fixed inset-0 z-50 bg-ink/55 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('qrCardModal')">
+    <div class="bg-card border border-line rounded-3xl w-full max-w-sm shadow-2xl modal-enter overflow-hidden text-center p-7 space-y-5 relative">
+      <button type="button" onclick="closeModal('qrCardModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-paper border border-line text-muted hover:text-ink">✕</button>
+      <div>
+        <div class="font-serif text-2xl tracking-[0.2em] text-ink">BEAU MOORE</div>
+        <div class="text-[9px] tracking-[0.35em] uppercase text-bronze mt-1">PHOTOGRAPHY</div>
+      </div>
+
+      <div class="inline-flex bg-paper border border-line rounded-xl p-1 text-xs">
+        <button type="button" id="qrTab-insta" onclick="setQrMode('insta')" class="px-3.5 py-1.5 rounded-lg font-medium transition-colors">Instagram</button>
+        <button type="button" id="qrTab-web" onclick="setQrMode('web')" class="px-3.5 py-1.5 rounded-lg font-medium transition-colors">Website</button>
+      </div>
+
+      <div class="bg-white border border-line rounded-2xl p-4 inline-block shadow-xs">
+        <img id="qrCardImg" src="" alt="Scan QR Code" class="w-52 h-52 mx-auto rounded-lg" />
+      </div>
+
+      <div class="space-y-1">
+        <div id="qrCardHandle" class="text-sm font-semibold text-ink">@beaumoorephotography</div>
+        <div id="qrCardSub" class="text-xs text-muted">Scan to follow or browse my portfolio</div>
+      </div>
+
+      <button type="button" onclick="closeModal('qrCardModal'); openStreetContactModal(true)" class="w-full bg-ink hover:bg-ink/90 text-paper text-xs font-medium py-3 rounded-xl transition-colors">
+        Switch to “Send My Photos” Entry →
+      </button>
+    </div>
+  </div>
+
+  <!-- 13. POCKET FIELD SCRIPTS MODAL (3 ON-LOCATION SCRIPTS ONLY) -->
+  <div id="pocketScriptsModal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeModal('pocketScriptsModal')">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-xl shadow-2xl modal-enter my-auto overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-paper/70">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-bronze">On-Location Copy</span>
+          <h3 class="font-serif text-2xl font-medium text-ink">Pocket Field Scripts</h3>
+        </div>
+        <button type="button" onclick="closeModal('pocketScriptsModal')" class="w-8 h-8 rounded-full bg-card border border-line text-muted hover:text-ink">✕</button>
+      </div>
+      <div id="pocketScriptsBody" class="p-6 max-h-[72vh] overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- 14. GEAR, DRONE, 35MM & ROUTES CHEAT CARDS MODAL -->
+  <div id="fieldCheatModal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeModal('fieldCheatModal')">
+    <div class="bg-card border border-line rounded-2xl w-full max-w-xl shadow-2xl modal-enter my-auto overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-paper/70">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-bronze">Quick Reference</span>
+          <h3 class="font-serif text-2xl font-medium text-ink">Field Gear, Drone &amp; 35mm Cheat Sheet</h3>
+        </div>
+        <button type="button" onclick="closeModal('fieldCheatModal')" class="w-8 h-8 rounded-full bg-card border border-line text-muted hover:text-ink">✕</button>
+      </div>
+      <div class="p-6 max-h-[72vh] overflow-y-auto space-y-4 text-xs leading-relaxed">
+        <div class="bg-paper border border-line rounded-xl p-4 space-y-1.5">
+          <div class="text-[10px] uppercase tracking-wider font-semibold text-terra">Drone Airspace Hard Stop (Mavic Mini 3 Pro)</div>
+          <p class="text-ink"><strong>Leave the drone at home in Sydney CBD &amp; Harbour</strong> (seaplanes, helicopters, controlled airspace, 30m crowd rule, Botanic Gardens/Barangaroo bans) and NSW National Parks without permits.</p>
+          <p class="text-muted"><strong>Legal Coastal Spots:</strong> Catherine Hill Bay · Terrigal Skillion · Long Reef Headland · Bombo Headland · Nambucca V-Wall. Always check <strong>OpenSky</strong> before launch.</p>
+        </div>
+        <div class="bg-paper border border-line rounded-xl p-4 space-y-1.5">
+          <div class="text-[10px] uppercase tracking-wider font-semibold text-bronze">35mm Film Roll Guide (+$95 Add-On)</div>
+          <p class="text-ink">Shoot <strong>8–10 frames per client</strong> (2–3 clients per 24-exp roll) on a sharp AF compact (mju-II / L35AF / Big Mini / Espio). Carry spare CR123A/AA batteries.</p>
+          <p class="text-muted"><strong>Stock Picks:</strong> Kodak Portra 400 (primary golden-hour portraits) · Kodak Gold 200 (warm bright coastal sun) · UltraMax 400 (overcast).</p>
+        </div>
+        <div class="bg-paper border border-line rounded-xl p-4 space-y-1.5">
+          <div class="text-[10px] uppercase tracking-wider font-semibold text-sage">Sydney Street Routes, GoPro &amp; Photo-Matching Trick</div>
+          <p class="text-ink"><strong>Routes:</strong> Walsh Bay → Barangaroo → Observatory Hill (couples/sunset) · Surry Hills → Crown St → Paddington (editorial solos &amp; founders).</p>
+          <p class="text-muted"><strong>GoPro:</strong> Record ONLY 10s before approaching through the 3 poses, then stop. <strong>Pro Photo-Matching Trick:</strong> Take 1 blank shot of your shoe/hand right after each stranger — your SD card splits into clean blocks matching the exact timestamps in your Street Contact Log.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[80] hidden bg-ink text-paper text-xs px-4 py-3 rounded-xl shadow-xl max-w-xs"></div>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script>
+    const STATE_KEY = 'beaumoore_field_companion_state_v1';
+    const CONFIG_KEY = 'beaumoore_field_companion_cfg_v1';
+    const DEFAULT_WORKER_URL = 'https://beaumoore-upload.beaus-c2f.workers.dev';
+    const DEFAULT_MEDIA_BASE = 'https://media.beaumoorephotography.com.au';
+    const DEFAULT_SUPA_URL = 'https://gddmuzdakwcfqsfhcexg.supabase.co';
+    const DEFAULT_ROW_ID = 'beaumoore_field_companion';
+
+    const SUBJECTS = ['Couples', 'Solo Women', 'Solo Men / Dating', 'Maternity', 'Founders & Brands'];
+    const SCALES = ['Wide / Landscape', 'Medium / Movement', 'Close-Up', 'Detail / Hands'];
+    const CUE_CATS = ['All', 'First 5 Mins', 'Hands', 'Nervous First-Timers', 'Couples Flow', 'Solo & Dating', 'Details & Story'];
+
+    // -------------------- STARTER POSE VAULT (16 NATURAL EDITORIAL PROMPTS) --------------------
+    const STARTER_POSES = [
+      {
+        id: 'pos_1', subject: 'Couples', scale: 'Wide / Landscape', vibe: 'Icebreaker',
+        title: 'Tiny Figures in Big Landscape',
+        cue: 'Walk hand-in-hand along the headland/shoreline and don’t look at me at all — just talk about dinner tonight.',
+        tip: '28mm–35mm, keep them in the lower third with 65% sky, waves, or sandstone framing the scene.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_2', subject: 'Couples', scale: 'Medium / Movement', vibe: 'Playful / Motion',
+        title: 'The Shoulder-Bump Walk',
+        cue: 'Walk slowly toward me holding hands, gently bump hips/shoulders like you’re drunk on a beach, and look at whoever laughs first.',
+        tip: '50mm at f/2–f/2.8, continuous AF (AF-C), shoot burst as they break into a genuine laugh.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_3', subject: 'Couples', scale: 'Medium / Movement', vibe: 'Intimate',
+        title: 'Walk Behind & Wrap Arms',
+        cue: 'Partner in front, look out to the horizon; partner behind, wrap around their waist, tuck chin onto their shoulder and exhale together.',
+        tip: 'Side-lit or backlit golden hour. Step slightly off-axis so both profiles catch rim light.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_4', subject: 'Couples', scale: 'Close-Up', vibe: 'Intimate',
+        title: 'Forehead Rest & Deep Breath',
+        cue: 'Bring foreheads gently together, close your eyes, take one slow breath out and whisper the dumbest compliment you can think of.',
+        tip: '85mm or tight 50mm at f/1.8. Capture the quiet calm first, then the immediate laugh right after.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_5', subject: 'Couples', scale: 'Detail / Hands', vibe: 'Candid / Still',
+        title: 'Intertwined Hands in Motion',
+        cue: 'Keep walking naturally — let your hands swing slightly between you, thumb resting over knuckles.',
+        tip: 'Drop camera to waist height, expose slightly darker for skin texture and warm rim light on fingers.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_6', subject: 'Solo Women', scale: 'Wide / Landscape', vibe: 'Candid / Still',
+        title: 'Environmental Pause Against Texture',
+        cue: 'Lean one shoulder lightly against the sandstone/railing, look away toward the water, and let the wind hit your hair.',
+        tip: '35mm wide frame using natural leading lines (fence, wall, shoreline) pointing directly toward her.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_7', subject: 'Solo Women', scale: 'Medium / Movement', vibe: 'Playful / Motion',
+        title: 'Walk Past & Glance Back Over Shoulder',
+        cue: 'Walk casually away from me for four steps — when I say "hey", turn just your chin back over your shoulder.',
+        tip: 'Creates effortless movement in hair and fabric. Fire 4–5 frames as her head turns.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_8', subject: 'Solo Women', scale: 'Close-Up', vibe: 'Candid / Still',
+        title: 'Hands in Hair / Fixing Collar',
+        cue: 'Tuck a loose piece of hair behind your ear slowly and look just past my shoulder into the warm light.',
+        tip: 'Giving hands a micro-task kills stiffness instantly. Shoot wide open for soft background falloff.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_9', subject: 'Solo Men / Dating', scale: 'Wide / Landscape', vibe: 'Icebreaker',
+        title: 'Street Stride (Candid Dating Opener)',
+        cue: 'Hands loosely in front pockets or one hand carrying coffee — walk past that sunlit shopfront like you’re heading to meet a mate.',
+        tip: 'Best Hinge/Bumble opener: natural outdoor daylight, zero "posed headshot" feel, slightly off-centre.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_10', subject: 'Solo Men / Dating', scale: 'Medium / Movement', vibe: 'Candid / Still',
+        title: 'Cafe Table / Leaning Elbow',
+        cue: 'Sit slightly angled, one forearm resting on the table near your espresso, glance off-frame then give a relaxed half-smile back.',
+        tip: 'Shoot across the table from eye level or slightly below to keep posture confident and approachable.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_11', subject: 'Solo Men / Dating', scale: 'Close-Up', vibe: 'Candid / Still',
+        title: 'Soft Side-Light Portrait (No Stiff Smile)',
+        cue: 'Drop your shoulders, relax your jaw, take a slow exhale, and look straight through the lens like you’re listening to a good story.',
+        tip: '85mm or 50mm in open shade (alleyway or awning edge) with bright sky catching clean eye light.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_12', subject: 'Solo Men / Dating', scale: 'Detail / Hands', vibe: 'Candid / Still',
+        title: 'Watch, Cuff, or Coffee Detail',
+        cue: 'Adjust your watch strap or roll your sleeve slowly — ignore the camera completely.',
+        tip: 'Great editorial filler shot that adds personality and polish to a dating or lifestyle gallery.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_13', subject: 'Maternity', scale: 'Wide / Landscape', vibe: 'Intimate',
+        title: 'Golden-Hour Coastal Silhouette',
+        cue: 'Stand side-on to the ocean breeze, one hand resting beneath your bump, looking gently down or out toward the horizon.',
+        tip: 'Expose for the bright sky/water highlights so the bump silhouette reads clean and timeless.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_14', subject: 'Maternity', scale: 'Detail / Hands', vibe: 'Intimate',
+        title: 'Both Hands Cradling Bump (Close Texture)',
+        cue: 'Let your fingers rest softly — top hand above, bottom hand supporting underneath, breathing slow.',
+        tip: 'Tight frame on hands, fabric drape, and gentle light. Works beautifully in high-contrast B&W too.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_15', subject: 'Founders & Brands', scale: 'Medium / Movement', vibe: 'Candid / Still',
+        title: 'Founder In Their Craft',
+        cue: 'Don’t stop working for me — actually pour the espresso / arrange the stems / inspect the piece at normal speed.',
+        tip: 'Natural window side-light; shoot through foreground elements (cups, greenery, doorway) for editorial depth.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'pos_16', subject: 'Founders & Brands', scale: 'Detail / Hands', vibe: 'Candid / Still',
+        title: 'Hands, Steam & Brand Texture',
+        cue: 'Hold the pour or tool steady for two extra seconds right in the shaft of window light.',
+        tip: 'Fast shutter (1/500+) to freeze steam or splash; ideal for 8:00 AM next-morning social highlights.',
+        imageUrl: '', r2Path: ''
+      }
+    ];
+
+    // -------------------- POCKET EASE CUES --------------------
+    const STARTER_CUES = [
+      { id: 'cue_1', cat: 'First 5 Mins', pinned: true, title: 'Set the Tone Before Lifting the Camera', text: '“First five minutes are always warm-up throwaways — you literally cannot mess this up. We’re just going for a walk and letting the light do the work.”', why: 'Instantly removes perfectionism and signals zero stiff posing.' },
+      { id: 'cue_2', cat: 'First 5 Mins', pinned: true, title: 'Show One Early Winner on the Back Screen', text: 'Shoot 5 frames in great light, pause for 3 seconds, and show them one crisp image: “See? That took ten seconds and looks like a film still.”', why: 'Immediate visual reassurance drops shoulders and unlocks real confidence for the next 55 minutes.' },
+      { id: 'cue_3', cat: 'First 5 Mins', pinned: false, title: 'Start Wide & Moving', text: 'Never open with a tight close-up staring down the barrel of the lens. Start wide while they walk and talk for the first 10 minutes.', why: 'Distance lowers self-consciousness while they warm up to the shutter sound.' },
+      { id: 'cue_4', cat: 'Hands', pinned: true, title: 'The Anchor Rule (Give Every Hand a Home)', text: '“Put your thumb lightly in a pocket, hold your jacket lapel, brush hair back, hold a coffee, or rest a hand on your partner’s waist/collarbone.”', why: 'Hands hanging straight down read stiff; light contact looks natural and editorial.' },
+      { id: 'cue_5', cat: 'Hands', pinned: false, title: 'Soften Fingers (No Gripping)', text: '“Rest your hand like you’re holding a warm mug, not gripping a steering wheel — let light pass between your fingers.”', why: 'Prevents clenched fists and flattened palms in close-ups.' },
+      { id: 'cue_6', cat: 'Nervous First-Timers', pinned: true, title: 'The Exhale & Shoulder Drop', text: '“Take a quick breath in through your nose… now drop your shoulders two inches as you breathe out through your mouth.”', why: 'Unclenches jaw tension and fixes raised shoulders immediately.' },
+      { id: 'cue_7', cat: 'Nervous First-Timers', pinned: false, title: 'Look Past the Lens (Not At It)', text: '“Ignore my camera — look at that sunlit headland / cafe window over there and just let your eyes rest.”', why: 'Eliminates deer-in-headlights staring for shy subjects.' },
+      { id: 'cue_8', cat: 'Nervous First-Timers', pinned: false, title: 'Keep Talking Between Clicks', text: 'Narrate lightly (“love that light, stay right there, tiny turn toward the ocean, awesome”) so there is never an awkward silent void while you check exposure.', why: 'Silence makes clients wonder if they’re doing something wrong.' },
+      { id: 'cue_9', cat: 'Couples Flow', pinned: false, title: 'Whisper Something Ridiculous', text: '“Lean in like it’s super romantic… and whisper your worst dad joke or what you’re eating after this into their ear.”', why: 'Produces a genuine, eyes-crinkled laugh instead of a fake "say cheese" grin.' },
+      { id: 'cue_10', cat: 'Couples Flow', pinned: false, title: 'Nose-to-Cheek / Slow Sway', text: '“Stand chest-to-chest and sway slowly like there’s quiet music playing — no need to talk.”', why: 'Slow physical rhythm naturally creates intimate editorial frames.' },
+      { id: 'cue_11', cat: 'Couples Flow', pinned: false, title: 'Pull-In Spin', text: '“Walk ahead holding hands, then pull her gently back in toward your chest.”', why: 'Easy high-energy motion sequence that fills medium-range frames fast.' },
+      { id: 'cue_12', cat: 'Solo & Dating', pinned: false, title: 'Chin Forward & Down Slightly', text: '“Imagine pushing your forehead half an inch toward the lens and dipping your chin a hair.”', why: 'Sharpens the jawline cleanly without feeling posed.' },
+      { id: 'cue_13', cat: 'Solo & Dating', pinned: false, title: 'The Mid-Step Pivot', text: '“Shift your weight onto your back foot and lean lightly on that rail — look like you own the block.”', why: 'Asymmetric weight distribution always beats standing flat-footed.' },
+      { id: 'cue_14', cat: 'Details & Story', pinned: false, title: 'The 5-Shot Story Rule', text: 'At every location, grab: (1) Wide scene, (2) Medium motion, (3) Tight portrait, (4) Hands/prop detail, (5) One candid in-between moment.', why: 'Guarantees every delivered gallery feels like a cohesive magazine editorial.' }
+    ];
+
+    // -------------------- STREET EYE — THINGS TO WATCH FOR --------------------
+    const STREET_WATCH = [
+      {
+        id: 'sw_light', title: 'Pockets of Hard Light ("Fishing")', short: 'Find a bright sun shaft in a dark alley/street and wait for a subject to walk through it.',
+        how: 'Instead of chasing people blindly, spot a clean beam of sunlight cutting between buildings or under an awning. Lock exposure for the bright highlights (-0.7 to -1.3 EV so shadows fall deep charcoal), pre-focus on the ground mark, and patiently wait 2–5 minutes for a silhouette or stylish walker to step right into the light.'
+      },
+      {
+        id: 'sw_reflect', title: 'Glass, Puddle & Shopfront Reflections', short: 'Layer street life through cafe windows, mirrors, or post-rain puddles.',
+        how: 'Get physically close to glass or drop your lens an inch above a puddle. Shoot through cafe glass to layer reflections of passing cars/trees over a quiet coffee drinker inside — instant cinematic depth.'
+      },
+      {
+        id: 'sw_frame', title: 'Natural Doorway, Arch & Canopy Framing', short: 'Use sandstone arches, tram shelters, tree branches, or shop doors as a dark frame inside the frame.',
+        how: 'Step back two paces into shadow so the foreground arch or doorway creates a dark vignette around your sunlit subject. Works brilliantly in The Rocks, Paddington terraces, and coastal boardwalks.'
+      },
+      {
+        id: 'sw_silhouette', title: 'Golden-Hour Silhouettes & Rim Light', short: 'Place subjects directly between you and bright water/sky reflection.',
+        how: 'Expose strictly for the sparkling ocean or sky. Wait for separation between arms, legs, and profiles so the body shape reads cleanly without merging into a blob.'
+      },
+      {
+        id: 'sw_lines', title: 'Leading Lines, Stairs & Shadow Geometry', short: 'Diagonal stairs, handrails, zebra crossings, and long late-afternoon shadows.',
+        how: 'Position yourself so strong architectural lines funnel the viewer’s eye directly into your subject. Late afternoon shadows stretched across pavement make incredible minimalist high-contrast frames.'
+      },
+      {
+        id: 'sw_gesture', title: 'Micro-Moments, Hands & Glances', short: 'Coffee steam, fixing sunglasses, dogs looking back, hands on shoulders, crossing-street energy.',
+        how: 'Train yourself to watch hands and eye direction rather than just faces. Sometimes a person leaning out a window or holding flowers tells ten times more story than a straight portrait.'
+      },
+      {
+        id: 'sw_color', title: 'Single Color Pop Against Muted Neutrals', short: 'A red coat, yellow umbrella, or warm skin tone against dark concrete or moody ocean blue.',
+        how: 'Scan for clean, uncluttered backgrounds first (sandstone wall, dark awning, misty ocean), then wait for one contrasting colour element to pass through.'
+      },
+      {
+        id: 'sw_film', title: '35mm Film & B&W Texture Hunt', short: 'High-contrast textures, neon rain, grain-friendly light for Zorki-4K / Zenit / HP5 / Portra.',
+        how: 'When carrying 35mm film (Ilford HP5 / Portra 400), slow down: look for strong tonal contrast (bright highlight next to deep shadow) rather than flat grey midday scenes.'
+      }
+    ];
+
+    const STARTER_CONCEPTS = [
+      {
+        id: 'con_1', status: 'Idea', title: 'Dawn Surfer / Ocean Ritual (Hobby Story)',
+        gear: 'Sony a7 III 35mm + 35mm Film (Portra 400)',
+        location: 'Scotts Head / Shelly Beach · First Light',
+        notes: 'Full 5-shot story: wide misty headland, waxing board hands detail, walking into shorebreak, salt-water close-up portrait, post-surf coffee tailgate.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'con_2', status: 'Planned', title: 'Artistic Musician / Rapper Moody Concept',
+        gear: 'Sony a7 III 50mm f/1.4 + 35mm B&W',
+        location: 'Blue hour · Industrial texture / Coast dusk',
+        notes: 'Moody editorial press shots + short BTS Reel to anchor the Custom & Personality-Driven shoot lane.',
+        imageUrl: '', r2Path: ''
+      },
+      {
+        id: 'con_3', status: 'Idea', title: 'Surry Hills Rainy Dusk & Cafe Steam',
+        gear: 'Sony a7 III 35mm f/1.8 + GoPro POV',
+        location: 'Crown St → Paddington · Late Afternoon',
+        notes: 'Shoot through rain-streaked cafe glass, warm interior glow against cool blue dusk, candid solo founder portraits.',
+        imageUrl: '', r2Path: ''
+      }
+    ];
+
+    // -------------------- STATE & DEVICE CONFIG --------------------
+    function getDefaultState() {
+      return {
+        updatedAt: Date.now(),
+        shootLabel: '',
+        activeDeckIds: ['pos_1', 'pos_2', 'pos_4', 'pos_5'],
+        checkedDeckIds: [],
+        activeAddons: { film: false, drone: false, gopro: false },
+        poses: JSON.parse(JSON.stringify(STARTER_POSES)),
+        cues: JSON.parse(JSON.stringify(STARTER_CUES)),
+        streetChecks: [],
+        streetTrio: { man: false, woman: false, couple: false },
+        streetContacts: [],
+        concepts: JSON.parse(JSON.stringify(STARTER_CONCEPTS)),
+        lastSyncedAt: ''
+      };
+    }
+
+    let state = getDefaultState();
+    let activeTab = 'shoot';
+    let shootScaleFilter = 'All';
+    let vaultSubjectFilter = 'All';
+    let cueCatFilter = 'All';
+    const STUDIO_PIN = '5362';
+    let scChannel = 'instagram';
+    let scGuestMode = false;
+    let scGuestLocked = false;
+    let scPinReturnStep = 'form';
+    let scPinTargetAction = 'cancel';
+    let scLastSavedContactId = '';
+    let syncTimer = null;
+
+    const POCKET_SCRIPTS = [
+      {
+        id: 'ps_approach',
+        tag: '1 · On the Street (60s)',
+        title: 'Stranger Portrait Approach',
+        body: `“Hey, sorry to interrupt — I’m a portrait photographer shooting a street series today and your style / the light here is killer. Mind if I grab 3 quick portraits? Takes 60 seconds and I’ll send them to you tonight.”
+
+[3 Beats: Standing posture → Walking / glancing away → Tight close-up]
+[Close: Show back of camera immediately → Flash QR or tap NFC → Log their @handle or mobile]`
+      },
+      {
+        id: 'ps_delivery',
+        tag: '2 · Same Afternoon (Train / Cafe)',
+        title: 'Same-Night Gallery Delivery + $50 Off VIP DM',
+        body: `Hey [Name]! Great meeting you out today — here are your portraits from earlier ✨
+
+Tap here to view & download them: [1-Tap Gallery Link]
+
+There’s also a private $50 off perk waiting inside your gallery (valid for 14 days) if you’d ever like to book a full golden-hour or 35mm film session. If you post any, tag @beaumoorephotography — I’d love to share it as a Collaborator too! — Beau`
+      },
+      {
+        id: 'ps_vendor',
+        tag: '3 · Indie Cafe / Barber / Florist',
+        title: 'Local Founder / Shop Quick Pitch',
+        body: `Hey [Name]! I’m Beau, a local editorial photographer (@beaumoorephotography) — love the vibe you’ve built here. I’m shooting a small local showcase this month and would love to swing by for 45 mins during a quiet window to capture natural-light founder & space shots completely free in exchange for an IG Collaborator tag, a Google review if you love them, and leaving a tiny stack of cards with a 15% perk for your regulars. Keen? — Beau`
+      }
+    ];
+
+    function getDeviceConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CONFIG_KEY) || '{}');
+        return {
+          workerUrl: (saved.workerUrl || DEFAULT_WORKER_URL).replace(/\/+$/, ''),
+          adminSecret: saved.adminSecret || '',
+          supaUrl: (saved.supaUrl || DEFAULT_SUPA_URL).replace(/\/+$/, ''),
+          supaKey: saved.supaKey || '',
+          rowId: saved.rowId || DEFAULT_ROW_ID
+        };
+      } catch (_) {
+        return {
+          workerUrl: DEFAULT_WORKER_URL,
+          adminSecret: '',
+          supaUrl: DEFAULT_SUPA_URL,
+          supaKey: '',
+          rowId: DEFAULT_ROW_ID
+        };
+      }
+    }
+
+    function loadDeviceConfigUI() {
+      const cfg = getDeviceConfig();
+      document.getElementById('cfgWorkerUrl').value = cfg.workerUrl;
+      document.getElementById('cfgAdminSecret').value = cfg.adminSecret;
+      document.getElementById('cfgSupaUrl').value = cfg.supaUrl;
+      document.getElementById('cfgSupaKey').value = cfg.supaKey;
+      document.getElementById('cfgRowId').value = cfg.rowId;
+      updateSyncStatusUI();
+    }
+
+    function saveDeviceConfig() {
+      const cfg = {
+        workerUrl: (document.getElementById('cfgWorkerUrl').value.trim() || DEFAULT_WORKER_URL).replace(/\/+$/, ''),
+        adminSecret: document.getElementById('cfgAdminSecret').value.trim(),
+        supaUrl: (document.getElementById('cfgSupaUrl').value.trim() || DEFAULT_SUPA_URL).replace(/\/+$/, ''),
+        supaKey: document.getElementById('cfgSupaKey').value.trim(),
+        rowId: document.getElementById('cfgRowId').value.trim() || DEFAULT_ROW_ID
+      };
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg));
+      updateSyncStatusUI();
+      return cfg;
+    }
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
+        if (raw && typeof raw === 'object') {
+          state = { ...getDefaultState(), ...raw };
+          if (!Array.isArray(state.poses)) state.poses = JSON.parse(JSON.stringify(STARTER_POSES));
+          if (!Array.isArray(state.cues)) state.cues = JSON.parse(JSON.stringify(STARTER_CUES));
+          if (!Array.isArray(state.concepts)) state.concepts = JSON.parse(JSON.stringify(STARTER_CONCEPTS));
+          if (!Array.isArray(state.activeDeckIds)) state.activeDeckIds = [];
+          if (!Array.isArray(state.checkedDeckIds)) state.checkedDeckIds = [];
+          if (!Array.isArray(state.streetChecks)) state.streetChecks = [];
+          if (!state.streetTrio) state.streetTrio = { man: false, woman: false, couple: false };
+          if (!Array.isArray(state.streetContacts)) state.streetContacts = [];
+          if (!state.activeAddons) state.activeAddons = { film: false, drone: false, gopro: false };
+        }
+      } catch (_) {
+        state = getDefaultState();
+      }
+    }
+
+    function saveState(triggerCloud = true) {
+      state.updatedAt = Date.now();
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (_) {}
+      if (triggerCloud) {
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => cloudPush(true), 850);
+      }
+    }
+
+    // -------------------- beaumoore-upload CLOUDFLARE R2 MEDIA UPLOAD --------------------
+    async function resizeImageForUpload(file, maxDimension = 1400, quality = 0.84) {
+      if (!file || !String(file.type || '').startsWith('image/') || String(file.type).includes('svg') || String(file.type).includes('gif')) {
+        return file;
+      }
+      try {
+        const imgUrl = URL.createObjectURL(file);
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = reject;
+          el.src = imgUrl;
+        });
+        URL.revokeObjectURL(imgUrl);
+
+        const origW = img.naturalWidth || img.width;
+        const origH = img.naturalHeight || img.height;
+        if (!origW || !origH) return file;
+
+        const maxSide = Math.max(origW, origH);
+        const needsResize = maxSide > maxDimension;
+        if (!needsResize && file.size <= 900 * 1024) return file;
+
+        const scale = needsResize ? (maxDimension / maxSide) : 1;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(origW * scale));
+        canvas.height = Math.max(1, Math.round(origH * scale));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return file;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+        if (!blob) return file;
+        const outName = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+        return new File([blob], outName, { type: 'image/jpeg', lastModified: Date.now() });
+      } catch (_) {
+        return file;
+      }
+    }
+
+    async function uploadReferenceToWorker(file, folder) {
+      const cfg = getDeviceConfig();
+      if (!cfg.adminSecret) {
+        throw new Error('Add your Cloudflare ADMIN_SECRET in Sync & Media first to upload photos.');
+      }
+      const processed = await resizeImageForUpload(file, 1400, 0.84);
+      const safeName = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}_${(file.name || 'ref.jpg').replace(/[^A-Za-z0-9._-]+/g, '_')}`;
+      const cleanFolder = folder.replace(/^\/+|\/+$/g, '');
+      const filePath = `${cleanFolder}/${safeName}`;
+
+      const res = await fetch(cfg.workerUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': processed.type || 'image/jpeg',
+          'X-Admin-Secret': cfg.adminSecret,
+          'X-File-Path': filePath
+        },
+        body: processed
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.url) {
+        throw new Error(data.error || `Upload failed (HTTP ${res.status})`);
+      }
+      return { url: data.url, r2Path: data.path || filePath };
+    }
+
+    async function deleteReferenceFromWorker(r2PathOrUrl) {
+      const cfg = getDeviceConfig();
+      if (!cfg.adminSecret || !r2PathOrUrl) return;
+      let key = String(r2PathOrUrl);
+      const base = DEFAULT_MEDIA_BASE + '/';
+      if (key.startsWith(base)) key = decodeURIComponent(key.slice(base.length).split('?')[0]);
+      key = key.replace(/^\/+/, '');
+      if (!key || !key.startsWith('references/')) return;
+      try {
+        await fetch(cfg.workerUrl, {
+          method: 'DELETE',
+          headers: {
+            'X-Admin-Secret': cfg.adminSecret,
+            'X-File-Path': key
+          }
+        });
+      } catch (_) {}
+    }
+
+    function showUploadModal(title, current, total, filename, pct) {
+      document.getElementById('umTitle').textContent = title;
+      document.getElementById('umCount').textContent = `${current} of ${total}`;
+      document.getElementById('umPct').textContent = `${Math.round(pct)}%`;
+      document.getElementById('umBar').style.width = `${Math.max(8, Math.min(100, Math.round(pct)))}%`;
+      document.getElementById('umFile').textContent = filename || 'Uploading...';
+      document.getElementById('uploadModal').classList.remove('hidden');
+    }
+
+    function hideUploadModal() {
+      document.getElementById('uploadModal').classList.add('hidden');
+    }
+
+    // -------------------- SUPABASE REST SYNC --------------------
+    function updateSyncStatusUI(status = null) {
+      const cfg = getDeviceConfig();
+      const dot = document.getElementById('syncDot');
+      const lbl = document.getElementById('syncBtnLabel');
+      const note = document.getElementById('syncStatusNote');
+      const lastEl = document.getElementById('syncLastAt');
+      if (lastEl) lastEl.textContent = state.lastSyncedAt ? `Last: ${state.lastSyncedAt}` : '—';
+
+      const hasWorker = Boolean(cfg.adminSecret);
+      const hasSupa = Boolean(cfg.supaKey);
+
+      if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-bronze animate-pulse';
+        if (lbl) lbl.textContent = 'Syncing...';
+        return;
+      }
+      if (status === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-terra';
+        if (lbl) lbl.textContent = 'Sync Issue';
+        if (note) note.textContent = 'Supabase sync failed — saved locally.';
+        return;
+      }
+      if (hasWorker && hasSupa) {
+        dot.className = 'w-2 h-2 rounded-full bg-sage';
+        if (lbl) lbl.textContent = 'Synced + Media';
+        if (note) note.textContent = `Worker + ${cfg.rowId} connected.`;
+      } else if (hasWorker || hasSupa) {
+        dot.className = 'w-2 h-2 rounded-full bg-amberTone';
+        if (lbl) lbl.textContent = hasWorker ? 'Media Ready' : 'Sync Ready';
+        if (note) note.textContent = hasWorker ? 'Photo uploads ready · add Supabase key to sync devices.' : 'Cloud sync ready · add ADMIN_SECRET to upload photos.';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amberTone';
+        if (lbl) lbl.textContent = 'Connect';
+        if (note) note.textContent = 'Add ADMIN_SECRET & Supabase Key once to enable uploads + sync.';
+      }
+    }
+
+    async function cloudPush(silent = false) {
+      const cfg = getDeviceConfig();
+      if (!cfg.supaUrl || !cfg.supaKey) {
+        if (!silent) showToast('Saved locally (add Supabase Key to sync devices).');
+        return false;
+      }
+      updateSyncStatusUI('syncing');
+      try {
+        const res = await fetch(`${cfg.supaUrl}/rest/v1/app_sync`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': cfg.supaKey,
+            'Authorization': `Bearer ${cfg.supaKey}`,
+            'Prefer': 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify({ id: cfg.rowId, data: state, updated_at: new Date().toISOString() })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state.lastSyncedAt = new Date().toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit' });
+        try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (_) {}
+        updateSyncStatusUI('ok');
+        if (!silent) {
+          closeModal('syncModal');
+          showToast('Saved & pushed to cloud!');
+        }
+        return true;
+      } catch (_) {
+        updateSyncStatusUI('error');
+        if (!silent) showToast('Cloud push failed — check Supabase Key.');
+        return false;
+      }
+    }
+
+    async function cloudPull(silent = false) {
+      const cfg = getDeviceConfig();
+      if (!cfg.supaUrl || !cfg.supaKey) {
+        if (!silent) showToast('Add your Supabase Publishable Key first.');
+        return false;
+      }
+      updateSyncStatusUI('syncing');
+      try {
+        const res = await fetch(`${cfg.supaUrl}/rest/v1/app_sync?id=eq.${encodeURIComponent(cfg.rowId)}&select=data`, {
+          headers: { 'apikey': cfg.supaKey, 'Authorization': `Bearer ${cfg.supaKey}` }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rows = await res.json();
+        if (rows?.[0]?.data) {
+          state = { ...getDefaultState(), ...rows[0].data };
+          state.lastSyncedAt = new Date().toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit' });
+          saveState(false);
+          renderAll();
+          updateSyncStatusUI('ok');
+          if (!silent) {
+            closeModal('syncModal');
+            showToast('Pulled latest deck & poses from cloud!');
+          }
+          return true;
+        } else {
+          updateSyncStatusUI('ok');
+          if (!silent) showToast('No cloud row yet — tap Save & Push to create it.');
+          return false;
+        }
+      } catch (_) {
+        updateSyncStatusUI('error');
+        if (!silent) showToast('Cloud pull failed.');
+        return false;
+      }
+    }
+
+    // -------------------- UTILITIES --------------------
+    function copyText(text, msg = 'Copied!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (_) {
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast(msg));
+      }
+      document.body.removeChild(ta);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function openModal(id) {
+      if (id === 'syncModal') loadDeviceConfigUI();
+      document.getElementById(id)?.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id)?.classList.add('hidden');
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ['shoot', 'vault', 'cues', 'street'].forEach(t => {
+        document.getElementById(`pane-${t}`)?.classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (!btn) return;
+        const extra = t === 'shoot' ? ' flex items-center gap-1.5' : '';
+        btn.className = t === tab
+          ? `px-3.5 py-2 rounded-xl text-xs font-medium bg-ink text-paper transition-all${extra}`
+          : `px-3.5 py-2 rounded-xl text-xs font-medium text-muted hover:text-ink hover:bg-subtle transition-all${extra}`;
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    function getScaleBadgeCls(scale) {
+      if (scale === 'Wide / Landscape') return 'bg-bronzeSoft text-bronze';
+      if (scale === 'Medium / Movement') return 'bg-sageSoft text-sage';
+      if (scale === 'Close-Up') return 'bg-amberSoft text-amberTone';
+      return 'bg-subtle text-ink';
+    }
+
+    // -------------------- TAB 1: ACTIVE SHOOT ACTIONS --------------------
+    function updateShootLabel(val) {
+      state.shootLabel = val;
+      saveState();
+    }
+
+    function applyShootPreset(key) {
+      const map = {
+        couples: { label: '60m Couples Golden Hour', ids: ['pos_1', 'pos_2', 'pos_3', 'pos_4', 'pos_5'], addons: { film: false, drone: false, gopro: false } },
+        solo_dating: { label: '30m Solo / Dating Walk', ids: ['pos_9', 'pos_10', 'pos_11', 'pos_12', 'pos_6', 'pos_7'], addons: { film: false, drone: false, gopro: false } },
+        maternity: { label: 'Natural Maternity Session', ids: ['pos_13', 'pos_14', 'pos_1', 'pos_3', 'pos_4'], addons: { film: false, drone: false, gopro: false } },
+        street_trio: { label: '60-Second Street Trio (Man · Woman · Couple)', ids: ['pos_9', 'pos_7', 'pos_2', 'pos_11', 'pos_4'], addons: { film: false, drone: false, gopro: true } },
+        brand: { label: 'Founder / Cafe / Hospitality Shoot', ids: ['pos_15', 'pos_16', 'pos_6', 'pos_10'], addons: { film: false, drone: false, gopro: false } }
+      };
+      const p = map[key];
+      if (!p) return;
+      const validIds = p.ids.filter(id => state.poses.some(x => x.id === id));
+      state.shootLabel = p.label;
+      state.activeDeckIds = validIds;
+      state.checkedDeckIds = [];
+      state.activeAddons = { ...p.addons };
+      shootScaleFilter = 'All';
+      saveState();
+      renderAll();
+      showToast(`Loaded preset: ${p.label}`);
+    }
+
+    function clearActiveDeck() {
+      state.activeDeckIds = [];
+      state.checkedDeckIds = [];
+      shootScaleFilter = 'All';
+      saveState();
+      renderAll();
+      showToast('Active shoot deck cleared');
+    }
+
+    function resetActiveDeckChecks() {
+      state.checkedDeckIds = [];
+      saveState();
+      renderActiveShoot();
+      showToast('Checks reset for next shoot');
+    }
+
+    function toggleDeckCheck(poseId) {
+      const idx = state.checkedDeckIds.indexOf(poseId);
+      if (idx === -1) state.checkedDeckIds.push(poseId);
+      else state.checkedDeckIds.splice(idx, 1);
+      saveState();
+      renderActiveShoot();
+    }
+
+    function togglePoseInDeck(poseId) {
+      const idx = state.activeDeckIds.indexOf(poseId);
+      if (idx === -1) {
+        state.activeDeckIds.push(poseId);
+        showToast('Added to Active Shoot deck');
+      } else {
+        state.activeDeckIds.splice(idx, 1);
+        state.checkedDeckIds = state.checkedDeckIds.filter(x => x !== poseId);
+        showToast('Removed from Active Shoot deck');
+      }
+      saveState();
+      renderAll();
+      if (!document.getElementById('deckPickerModal').classList.contains('hidden')) {
+        renderDeckPickerList();
+      }
+    }
+
+    function setShootScaleFilter(scale) {
+      shootScaleFilter = shootScaleFilter === scale ? 'All' : scale;
+      renderActiveShoot();
+    }
+
+    function toggleShootAddon(key) {
+      state.activeAddons[key] = !state.activeAddons[key];
+      saveState();
+      renderActiveShoot();
+    }
+
+    function openDeckPickerModal() {
+      renderDeckPickerList();
+      openModal('deckPickerModal');
+    }
+
+    function renderDeckPickerList() {
+      const sub = document.getElementById('pickerSubject').value;
+      const sc = document.getElementById('pickerScale').value;
+      const list = state.poses.filter(p => (sub === 'All' || p.subject === sub) && (sc === 'All' || p.scale === sc));
+      const wrap = document.getElementById('deckPickerList');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="col-span-full py-8 text-center text-xs text-muted">No poses match those filters.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(p => {
+        const inDeck = state.activeDeckIds.includes(p.id);
+        return `
+          <button type="button" onclick="togglePoseInDeck('${esc(p.id)}')" class="text-left flex items-center gap-3 p-3 rounded-xl border transition-all ${inDeck ? 'bg-sageSoft/60 border-sage/45' : 'bg-paper border-line hover:border-bronze/50'}">
+            <div class="w-14 h-16 rounded-lg bg-subtle border border-line overflow-hidden shrink-0 flex items-center justify-center text-[9px] text-muted text-center p-1">
+              ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" class="w-full h-full object-cover" />` : esc(p.scale.split('/')[0])}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-[10px] uppercase tracking-wider text-bronze font-semibold">${esc(p.subject)} · ${esc(p.scale.split('/')[0].trim())}</div>
+              <div class="text-xs font-semibold text-ink truncate mt-0.5">${esc(p.title)}</div>
+              <div class="text-[11px] text-muted line-clamp-1 mt-0.5">${esc(p.cue)}</div>
+            </div>
+            <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 ${inDeck ? 'bg-sage text-white' : 'bg-card border border-line text-muted'}">${inDeck ? '✓' : '+'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderActiveShoot() {
+      const labelInp = document.getElementById('activeShootLabel');
+      if (labelInp && labelInp.value !== (state.shootLabel || '')) {
+        labelInp.value = state.shootLabel || '';
+      }
+
+      const deckPoses = state.activeDeckIds.map(id => state.poses.find(p => p.id === id)).filter(Boolean);
+      const checkedCount = deckPoses.filter(p => state.checkedDeckIds.includes(p.id)).length;
+      document.getElementById('navDeckCount').textContent = deckPoses.length;
+      document.getElementById('shootProgressText').textContent = `${checkedCount} / ${deckPoses.length}`;
+
+      // Storytelling Arc Grid
+      document.getElementById('shootScaleResetBtn').classList.toggle('hidden', shootScaleFilter === 'All');
+      document.getElementById('storyArcGrid').innerHTML = SCALES.map(sc => {
+        const items = deckPoses.filter(p => p.scale === sc);
+        const done = items.filter(p => state.checkedDeckIds.includes(p.id)).length;
+        const active = shootScaleFilter === sc;
+        const shortName = sc.split('/')[0].trim();
+        const subName = sc.split('/')[1]?.trim() || '';
+        const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+        return `
+          <button type="button" onclick="setShootScaleFilter('${esc(sc)}')" class="text-left p-3 rounded-xl border transition-all ${
+            active ? 'bg-ink text-paper border-ink' : items.length === 0 ? 'bg-paper/60 border-dashed border-lineStrong text-muted' : 'bg-paper border-line hover:border-bronze/50 text-ink'
+          }">
+            <div class="flex items-center justify-between gap-1 text-xs font-medium">
+              <span>${esc(shortName)}</span>
+              <span class="font-mono text-[11px] ${active ? 'text-paper/80' : items.length === 0 ? 'text-amberTone' : done === items.length && items.length > 0 ? 'text-sage' : 'text-bronze'}">${done}/${items.length}</span>
+            </div>
+            <div class="text-[10px] mt-0.5 ${active ? 'text-paper/70' : 'text-muted'}">${items.length === 0 ? 'Add 1 for story balance' : esc(subName)}</div>
+            <div class="w-full h-1 rounded-full overflow-hidden mt-2 ${active ? 'bg-white/20' : 'bg-subtle'}">
+              <div class="h-full rounded-full ${active ? 'bg-paper' : 'bg-sage'}" style="width:${pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Add-on reminders
+      const addons = [
+        { key: 'film', label: '35mm Film Roll (8–10 frames)', sub: 'Portra 400 / Gold 200 · check spare battery' },
+        { key: 'drone', label: 'Coastal Drone Aerials', sub: 'OpenSky check · 30m clear · NO Sydney CBD' },
+        { key: 'gopro', label: 'GoPro POV Clips', sub: 'Hit record 10s before approach → 3 poses only' }
+      ];
+      document.getElementById('shootAddonsRow').innerHTML = addons.map(a => {
+        const on = Boolean(state.activeAddons[a.key]);
+        return `
+          <button type="button" onclick="toggleShootAddon('${a.key}')" class="text-left p-3 rounded-xl border flex items-start gap-2.5 transition-colors ${on ? 'bg-sageSoft/70 border-sage/40' : 'bg-paper border-line hover:border-lineStrong'}">
+            <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-semibold shrink-0 mt-0.5 ${on ? 'bg-sage text-white' : 'bg-card border border-line text-muted'}">${on ? '✓' : ''}</span>
+            <div class="min-w-0">
+              <div class="text-xs font-medium ${on ? 'text-sage' : 'text-ink'}">${esc(a.label)}</div>
+              <div class="text-[10px] text-muted mt-0.5">${esc(a.sub)}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Deck Cards
+      const visible = shootScaleFilter === 'All' ? deckPoses : deckPoses.filter(p => p.scale === shootScaleFilter);
+      const wrap = document.getElementById('activeShootList');
+      if (!deckPoses.length) {
+        wrap.innerHTML = `
+          <div class="bg-card border border-line rounded-2xl p-10 text-center space-y-3">
+            <p class="font-serif text-2xl text-ink">Your shoot deck is empty</p>
+            <p class="text-xs text-muted max-w-sm mx-auto">Tap a preset above (like 60m Couples or 30m Solo / Dating) or pick poses from your Vault before meeting your client.</p>
+            <button type="button" onclick="openDeckPickerModal()" class="bg-ink text-paper text-xs font-medium px-5 py-2.5 rounded-xl">+ Pick Poses from Vault</button>
+          </div>`;
+        return;
+      }
+      if (!visible.length) {
+        wrap.innerHTML = `<div class="bg-card border border-line rounded-2xl p-8 text-center text-xs text-muted">No poses of scale "${esc(shootScaleFilter)}" in today’s deck yet. Tap <strong>+ Pick Poses</strong> to add one.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = visible.map(p => {
+        const done = state.checkedDeckIds.includes(p.id);
+        return `
+          <div class="bg-card border rounded-2xl p-4 flex items-start gap-3.5 transition-all ${done ? 'border-sage/40 bg-sageSoft/25 opacity-80' : 'border-line'}">
+            <button type="button" onclick="toggleDeckCheck('${esc(p.id)}')" aria-label="Toggle shot captured" class="w-9 h-9 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 transition-all ${done ? 'bg-sage border-sage text-white' : 'bg-paper border-lineStrong hover:border-bronze text-transparent'}">
+              ✓
+            </button>
+            <div onclick="openPoseDetailModal('${esc(p.id)}')" class="flex-1 min-w-0 flex items-start gap-3.5 cursor-pointer group">
+              ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl object-cover border border-line shrink-0" />` : ''}
+              <div class="flex-1 min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full ${getScaleBadgeCls(p.scale)}">${esc(p.scale)}</span>
+                  <span class="text-[10px] text-muted">${esc(p.subject)} · ${esc(p.vibe)}</span>
+                </div>
+                <h3 class="font-serif text-xl sm:text-2xl font-medium leading-snug ${done ? 'line-through text-muted' : 'text-ink group-hover:text-bronze'}">${esc(p.title)}</h3>
+                <p class="text-xs sm:text-sm text-ink/90 leading-relaxed"><span class="text-bronze font-medium">Say:</span> “${esc(p.cue)}”</p>
+                ${p.tip ? `<p class="text-[11px] text-muted">📷 ${esc(p.tip)}</p>` : ''}
+              </div>
+            </div>
+            <button type="button" onclick="togglePoseInDeck('${esc(p.id)}')" title="Remove from today’s deck" class="text-muted hover:text-terra text-xs px-1.5 py-1 shrink-0">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------- TAB 2: POSE VAULT ACTIONS --------------------
+    function setVaultSubject(sub) {
+      vaultSubjectFilter = sub;
+      renderVault();
+    }
+
+    function openPoseDetailModal(poseId) {
+      const p = state.poses.find(x => x.id === poseId);
+      if (!p) return;
+      const inDeck = state.activeDeckIds.includes(p.id);
+
+      document.getElementById('pdMeta').textContent = `${p.subject} · ${p.scale} · ${p.vibe}`;
+      document.getElementById('pdTitle').textContent = p.title;
+      document.getElementById('pdBody').innerHTML = `
+        ${p.imageUrl
+          ? `<div class="rounded-xl overflow-hidden border border-line bg-paper"><img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" class="w-full max-h-[52vh] object-contain mx-auto" /></div>`
+          : `<div class="rounded-xl border border-dashed border-lineStrong bg-paper p-6 text-center space-y-2">
+              <p class="text-xs text-muted">No reference photo uploaded for this pose yet.</p>
+              <button type="button" onclick="closeModal('poseDetailModal'); openPoseFormModal('${esc(p.id)}')" class="text-xs font-medium text-bronze hover:underline">+ Upload Reference Photo →</button>
+            </div>`
+        }
+        <div class="bg-paper border border-line rounded-xl p-4 space-y-1">
+          <div class="text-[10px] uppercase tracking-[0.2em] font-semibold text-bronze">Verbal Cue (Say Out Loud)</div>
+          <p class="text-sm sm:text-base text-ink leading-relaxed">“${esc(p.cue)}”</p>
+        </div>
+        ${p.tip ? `
+          <div class="space-y-1">
+            <div class="text-[10px] uppercase tracking-[0.2em] font-semibold text-muted">Framing, Lens &amp; Light Tip</div>
+            <p class="text-xs sm:text-sm text-ink/85 leading-relaxed">${esc(p.tip)}</p>
+          </div>` : ''}
+      `;
+      document.getElementById('pdFooter').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="togglePoseInDeck('${esc(p.id)}'); openPoseDetailModal('${esc(p.id)}')" class="text-xs font-medium px-4 py-2.5 rounded-xl border transition-colors ${inDeck ? 'bg-sageSoft border-sage/40 text-sage' : 'bg-ink border-ink text-paper'}">
+            ${inDeck ? '✓ In Active Shoot Deck' : '+ Add to Active Shoot'}
+          </button>
+          <button type="button" onclick="closeModal('poseDetailModal'); openPoseFormModal('${esc(p.id)}')" class="text-xs font-medium px-3.5 py-2.5 rounded-xl bg-card border border-line text-ink hover:bg-subtle">Edit / Photo</button>
+          <button type="button" onclick="deletePose('${esc(p.id)}')" class="text-xs font-medium px-3 py-2.5 rounded-xl bg-terraSoft text-terra">Delete</button>
+        </div>
+        <button type="button" onclick="closeModal('poseDetailModal')" class="text-xs font-medium px-4 py-2.5 rounded-xl bg-paper border border-line text-muted hover:text-ink">Close</button>
+      `;
+      openModal('poseDetailModal');
+    }
+
+    function openPoseFormModal(poseId = null) {
+      const p = poseId ? state.poses.find(x => x.id === poseId) : null;
+      document.getElementById('poseFormHeading').textContent = p ? 'Edit Pose & Reference' : 'Add Pose to Vault';
+      document.getElementById('pfId').value = p ? p.id : '';
+      document.getElementById('pfTitle').value = p ? p.title : '';
+      document.getElementById('pfSubject').value = p ? p.subject : (vaultSubjectFilter !== 'All' ? vaultSubjectFilter : 'Couples');
+      document.getElementById('pfScale').value = p ? p.scale : 'Medium / Movement';
+      document.getElementById('pfVibe').value = p ? p.vibe : 'Candid / Still';
+      document.getElementById('pfCue').value = p ? p.cue : '';
+      document.getElementById('pfTip').value = p ? (p.tip || '') : '';
+      document.getElementById('pfImageUrl').value = p ? (p.imageUrl || '') : '';
+      document.getElementById('pfR2Path').value = p ? (p.r2Path || '') : '';
+      document.getElementById('pfAddToDeck').checked = p ? state.activeDeckIds.includes(p.id) : false;
+      updatePoseFormPreview();
+      openModal('poseFormModal');
+    }
+
+    function updatePoseFormPreview() {
+      const url = document.getElementById('pfImageUrl').value;
+      const box = document.getElementById('pfPreviewBox');
+      const remBtn = document.getElementById('pfRemoveImgBtn');
+      if (url) {
+        box.innerHTML = `<img src="${esc(url)}" class="w-full h-full object-cover" />`;
+        remBtn.classList.remove('hidden');
+      } else {
+        box.textContent = 'No photo yet';
+        remBtn.classList.add('hidden');
+      }
+    }
+
+    function clearPoseFormPhoto() {
+      document.getElementById('pfImageUrl').value = '';
+      document.getElementById('pfR2Path').value = '';
+      updatePoseFormPreview();
+    }
+
+    async function handleSinglePosePhotoSelect(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      showUploadModal('Uploading Pose Reference', 1, 1, file.name, 45);
+      try {
+        const res = await uploadReferenceToWorker(file, 'references/poses');
+        document.getElementById('pfImageUrl').value = res.url;
+        document.getElementById('pfR2Path').value = res.r2Path;
+        updatePoseFormPreview();
+        if (!document.getElementById('pfTitle').value.trim()) {
+          document.getElementById('pfTitle').value = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+        }
+        hideUploadModal();
+        showToast('Reference photo uploaded!');
+      } catch (err) {
+        hideUploadModal();
+        showToast(err.message || 'Upload failed.');
+        if (String(err.message || '').includes('ADMIN_SECRET')) openModal('syncModal');
+      }
+      e.target.value = '';
+    }
+
+    async function handleBulkPoseUpload(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const subject = document.getElementById('bulkSubject').value;
+      const scale = document.getElementById('bulkScale').value;
+      const vibe = document.getElementById('bulkVibe').value;
+      closeModal('bulkUploadModal');
+
+      let uploaded = 0;
+      for (let i = 0; i < files.length; i++) {
+        const pct = Math.round(((i) / files.length) * 90) + 8;
+        showUploadModal('Bulk Uploading Poses', i + 1, files.length, files[i].name, pct);
+        try {
+          const res = await uploadReferenceToWorker(files[i], 'references/poses');
+          const cleanTitle = files[i].name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || `Pose Reference ${state.poses.length + 1}`;
+          state.poses.unshift({
+            id: 'pos_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+            subject, scale, vibe,
+            title: cleanTitle,
+            cue: 'Tap Edit to add your verbal cue for this pose.',
+            tip: '',
+            imageUrl: res.url,
+            r2Path: res.r2Path
+          });
+          uploaded++;
+        } catch (err) {
+          hideUploadModal();
+          showToast(err.message || 'Bulk upload stopped.');
+          if (String(err.message || '').includes('ADMIN_SECRET')) openModal('syncModal');
+          break;
+        }
+      }
+      hideUploadModal();
+      if (uploaded > 0) {
+        saveState();
+        renderAll();
+        showToast(`Uploaded ${uploaded} pose reference${uploaded === 1 ? '' : 's'}!`);
+      }
+      e.target.value = '';
+    }
+
+    function savePoseForm(e) {
+      e.preventDefault();
+      const existingId = document.getElementById('pfId').value;
+      const data = {
+        id: existingId || ('pos_' + Date.now()),
+        title: document.getElementById('pfTitle').value.trim(),
+        subject: document.getElementById('pfSubject').value,
+        scale: document.getElementById('pfScale').value,
+        vibe: document.getElementById('pfVibe').value,
+        cue: document.getElementById('pfCue').value.trim(),
+        tip: document.getElementById('pfTip').value.trim(),
+        imageUrl: document.getElementById('pfImageUrl').value.trim(),
+        r2Path: document.getElementById('pfR2Path').value.trim()
+      };
+
+      if (existingId) {
+        const idx = state.poses.findIndex(x => x.id === existingId);
+        if (idx !== -1) state.poses[idx] = data;
+      } else {
+        state.poses.unshift(data);
+      }
+
+      const wantInDeck = document.getElementById('pfAddToDeck').checked;
+      const alreadyInDeck = state.activeDeckIds.includes(data.id);
+      if (wantInDeck && !alreadyInDeck) state.activeDeckIds.push(data.id);
+      if (!wantInDeck && alreadyInDeck) state.activeDeckIds = state.activeDeckIds.filter(x => x !== data.id);
+
+      saveState();
+      closeModal('poseFormModal');
+      renderAll();
+      showToast(existingId ? 'Pose updated!' : 'Pose saved to Vault!');
+    }
+
+    async function deletePose(poseId) {
+      const p = state.poses.find(x => x.id === poseId);
+      if (!p) return;
+      state.poses = state.poses.filter(x => x.id !== poseId);
+      state.activeDeckIds = state.activeDeckIds.filter(x => x !== poseId);
+      state.checkedDeckIds = state.checkedDeckIds.filter(x => x !== poseId);
+      saveState();
+      closeModal('poseDetailModal');
+      renderAll();
+      if (p.r2Path || p.imageUrl) await deleteReferenceFromWorker(p.r2Path || p.imageUrl);
+      showToast('Pose removed');
+    }
+
+    function renderVault() {
+      const subs = ['All', ...SUBJECTS];
+      document.getElementById('vaultSubjectPills').innerHTML = subs.map(s => {
+        const count = s === 'All' ? state.poses.length : state.poses.filter(p => p.subject === s).length;
+        const active = vaultSubjectFilter === s;
+        return `
+          <button type="button" onclick="setVaultSubject('${esc(s)}')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${active ? 'bg-ink text-paper' : 'bg-paper hover:bg-subtle border border-line text-muted hover:text-ink'}">
+            ${esc(s)} <span class="opacity-70 ml-0.5">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      const sc = document.getElementById('vaultScaleFilter')?.value || 'All';
+      const vb = document.getElementById('vaultVibeFilter')?.value || 'All';
+      const q = (document.getElementById('vaultSearch')?.value || '').trim().toLowerCase();
+
+      const list = state.poses.filter(p => {
+        if (vaultSubjectFilter !== 'All' && p.subject !== vaultSubjectFilter) return false;
+        if (sc !== 'All' && p.scale !== sc) return false;
+        if (vb !== 'All' && p.vibe !== vb) return false;
+        if (q && !`${p.title} ${p.cue} ${p.tip} ${p.subject} ${p.scale} ${p.vibe}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('vaultGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full bg-card border border-line rounded-2xl p-10 text-center text-xs text-muted">No poses match your filters. Tap <strong>+ Add Pose</strong> or <strong>Bulk Upload Photos</strong>.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const inDeck = state.activeDeckIds.includes(p.id);
+        return `
+          <div class="bg-card border ${inDeck ? 'border-sage/55' : 'border-line'} rounded-2xl overflow-hidden flex flex-col justify-between group">
+            <div onclick="openPoseDetailModal('${esc(p.id)}')" class="cursor-pointer">
+              <div class="aspect-[4/5] bg-paper border-b border-line relative overflow-hidden flex flex-col items-center justify-center p-4 text-center">
+                ${p.imageUrl
+                  ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" />`
+                  : `<span class="text-[10px] uppercase tracking-[0.2em] text-bronze font-semibold mb-1.5">${esc(p.scale.split('/')[0].trim())}</span>
+                     <p class="font-serif italic text-base text-ink/85 leading-snug line-clamp-4">“${esc(p.cue)}”</p>
+                     <span class="text-[10px] text-muted mt-2">Tap to add photo</span>`
+                }
+                <span class="absolute top-2 left-2 text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full backdrop-blur-xs ${getScaleBadgeCls(p.scale)}">${esc(p.scale.split('/')[0].trim())}</span>
+              </div>
+              <div class="p-3 space-y-1">
+                <div class="text-[10px] text-muted truncate">${esc(p.subject)} · ${esc(p.vibe)}</div>
+                <h3 class="font-serif text-lg font-medium text-ink leading-tight line-clamp-1">${esc(p.title)}</h3>
+              </div>
+            </div>
+            <div class="px-3 pb-3 flex items-center justify-between gap-2">
+              <button type="button" onclick="openPoseDetailModal('${esc(p.id)}')" class="text-[11px] font-medium text-muted hover:text-ink">Cue →</button>
+              <button type="button" onclick="togglePoseInDeck('${esc(p.id)}')" class="text-[11px] font-medium px-2.5 py-1 rounded-lg transition-colors ${inDeck ? 'bg-sageSoft text-sage' : 'bg-paper hover:bg-subtle border border-line text-ink'}">
+                ${inDeck ? '✓ In Deck' : '+ Deck'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------- TAB 3: EASE & CUES ACTIONS --------------------
+    function setCueCat(c) {
+      cueCatFilter = c;
+      renderCues();
+    }
+
+    function toggleCuePin(id) {
+      const c = state.cues.find(x => x.id === id);
+      if (!c) return;
+      c.pinned = !c.pinned;
+      saveState();
+      renderCues();
+    }
+
+    function saveCustomCue(e) {
+      e.preventDefault();
+      state.cues.unshift({
+        id: 'cue_' + Date.now(),
+        cat: document.getElementById('newCueCat').value,
+        pinned: true,
+        title: document.getElementById('newCueTitle').value.trim(),
+        text: document.getElementById('newCueText').value.trim(),
+        why: document.getElementById('newCueWhy').value.trim()
+      });
+      saveState();
+      e.target.reset();
+      closeModal('addCueModal');
+      renderCues();
+      showToast('Verbal cue saved!');
+    }
+
+    function deleteCue(id) {
+      state.cues = state.cues.filter(x => x.id !== id);
+      saveState();
+      renderCues();
+      showToast('Cue deleted');
+    }
+
+    function renderCues() {
+      document.getElementById('cueCategoryPills').innerHTML = CUE_CATS.map(c => `
+        <button type="button" onclick="setCueCat('${esc(c)}')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${cueCatFilter === c ? 'bg-ink text-paper' : 'bg-card hover:bg-subtle border border-line text-muted hover:text-ink'}">${esc(c)}</button>
+      `).join('');
+
+      const list = [...state.cues]
+        .filter(c => cueCatFilter === 'All' || c.cat === cueCatFilter)
+        .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+
+      document.getElementById('cuesGrid').innerHTML = list.map(c => `
+        <div class="bg-card border ${c.pinned ? 'border-bronze/45' : 'border-line'} rounded-2xl p-5 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] uppercase tracking-[0.18em] font-semibold text-bronze">${esc(c.cat)}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleCuePin('${esc(c.id)}')" class="text-[11px] px-2 py-0.5 rounded-lg border transition-colors ${c.pinned ? 'bg-bronzeSoft border-bronze/30 text-bronze font-medium' : 'bg-paper border-line text-muted hover:text-ink'}">${c.pinned ? '★ Pinned' : '☆ Pin'}</button>
+                <button type="button" onclick="deleteCue('${esc(c.id)}')" class="text-muted hover:text-terra text-xs px-1" title="Delete">✕</button>
+              </div>
+            </div>
+            <h3 class="font-serif text-xl font-medium text-ink">${esc(c.title)}</h3>
+            <p class="text-xs sm:text-sm text-ink/90 leading-relaxed">${esc(c.text)}</p>
+          </div>
+          ${c.why ? `<div class="pt-3 border-t border-line text-[11px] text-muted"><strong class="text-ink/80">Why it works:</strong> ${esc(c.why)}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    // -------------------- TAB 4: STREET EYE & CONCEPT BOARD --------------------
+    function toggleStreetTrio(role) {
+      state.streetTrio[role] = !state.streetTrio[role];
+      saveState();
+      renderStreet();
+    }
+
+    function toggleStreetWatch(id) {
+      const idx = state.streetChecks.indexOf(id);
+      if (idx === -1) state.streetChecks.push(id);
+      else state.streetChecks.splice(idx, 1);
+      saveState();
+      renderStreet();
+    }
+
+    function resetStreetChecks() {
+      state.streetChecks = [];
+      state.streetTrio = { man: false, woman: false, couple: false };
+      saveState();
+      renderStreet();
+      showToast('Street walk reset!');
+    }
+
+    function openStreetWatchGuide(id) {
+      const item = STREET_WATCH.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('gmEyebrow').textContent = 'Street Eye · Visual Concept';
+      document.getElementById('gmTitle').textContent = item.title;
+      document.getElementById('gmBody').innerHTML = `
+        <div class="bg-paper border border-line rounded-xl p-4">
+          <div class="text-[10px] uppercase tracking-[0.2em] font-semibold text-bronze mb-1">What to Look For</div>
+          <p class="text-sm text-ink">${esc(item.short)}</p>
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-[10px] uppercase tracking-[0.2em] font-semibold text-muted">How to Shoot It</div>
+          <p class="text-sm text-ink/90 leading-relaxed">${esc(item.how)}</p>
+        </div>
+      `;
+      openModal('guideModal');
+    }
+
+    function openQrModal(mode = 'insta') {
+      setQrMode(mode);
+      openModal('qrCardModal');
+    }
+
+    function setQrMode(mode) {
+      const isWeb = mode === 'web';
+      const url = isWeb ? 'https://beaumoorephotography.com.au' : 'https://instagram.com/beaumoorephotography';
+      document.getElementById('qrCardImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=${encodeURIComponent(url)}`;
+      document.getElementById('qrCardHandle').textContent = isWeb ? 'beaumoorephotography.com.au' : '@beaumoorephotography';
+      document.getElementById('qrCardSub').textContent = isWeb ? 'Scan to view portfolio & packages' : 'Scan to follow on Instagram';
+      document.getElementById('qrTab-insta').className = !isWeb ? 'px-3.5 py-1.5 rounded-lg font-medium bg-ink text-paper transition-colors' : 'px-3.5 py-1.5 rounded-lg font-medium text-muted hover:text-ink transition-colors';
+      document.getElementById('qrTab-web').className = isWeb ? 'px-3.5 py-1.5 rounded-lg font-medium bg-ink text-paper transition-colors' : 'px-3.5 py-1.5 rounded-lg font-medium text-muted hover:text-ink transition-colors';
+    }
+
+    function openPocketScriptsModal() {
+      document.getElementById('pocketScriptsBody').innerHTML = POCKET_SCRIPTS.map(s => `
+        <div class="bg-paper border border-line rounded-xl p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider font-semibold text-bronze">${esc(s.tag)}</span>
+              <h4 class="font-serif text-xl font-medium text-ink">${esc(s.title)}</h4>
+            </div>
+            <button type="button" onclick="copyPocketScript('${esc(s.id)}')" class="text-xs font-medium bg-card hover:bg-subtle border border-line text-bronze px-3 py-1.5 rounded-lg shrink-0">Copy</button>
+          </div>
+          <pre class="whitespace-pre-wrap font-sans text-xs text-ink/90 leading-relaxed">${esc(s.body)}</pre>
+        </div>
+      `).join('');
+      openModal('pocketScriptsModal');
+    }
+
+    function copyPocketScript(id) {
+      const s = POCKET_SCRIPTS.find(x => x.id === id);
+      if (s) copyText(s.body, 'Script copied!');
+    }
+
+    function openFieldCheatModal() {
+      openModal('fieldCheatModal');
+    }
+
+    function showStreetModalStep(step) {
+      document.getElementById('scFormStep').classList.toggle('hidden', step !== 'form');
+      document.getElementById('scGuestThanksStep').classList.toggle('hidden', step !== 'thanks');
+      document.getElementById('scPinUnlockStep').classList.toggle('hidden', step !== 'pin');
+      document.getElementById('scPostDetailsStep').classList.toggle('hidden', step !== 'post');
+    }
+
+    function openStreetContactModal(guestMode = false) {
+      scGuestMode = Boolean(guestMode);
+      scGuestLocked = Boolean(guestMode);
+      scLastSavedContactId = '';
+      document.getElementById('scName').value = '';
+      document.getElementById('scContact').value = '';
+      document.getElementById('scLook').value = '';
+      document.getElementById('scFilename').value = '';
+      document.getElementById('scReelOk').checked = true;
+      setScChannel('instagram');
+      showStreetModalStep('form');
+      applyStreetGuestModeUI();
+      openModal('streetContactModal');
+      setTimeout(() => document.getElementById('scName').focus(), 80);
+    }
+
+    function enterLockedGuestMode() {
+      scGuestMode = true;
+      scGuestLocked = true;
+      showStreetModalStep('form');
+      applyStreetGuestModeUI();
+      showToast('Guest View locked — safe to hand phone over');
+    }
+
+    function applyStreetGuestModeUI() {
+      const overlay = document.getElementById('streetContactModal');
+      const card = document.getElementById('scModalCard');
+      if (scGuestLocked) {
+        overlay.className = 'fixed inset-0 z-[65] bg-paper flex items-center justify-center p-4 overflow-y-auto';
+        card.className = 'bg-card border border-line rounded-3xl w-full max-w-md shadow-xl modal-enter my-auto overflow-hidden';
+      } else {
+        overlay.className = 'fixed inset-0 z-[65] bg-ink/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto';
+        card.className = 'bg-card border border-line rounded-2xl w-full max-w-md shadow-2xl modal-enter my-auto overflow-hidden';
+      }
+
+      document.getElementById('scModalEyebrow').textContent = scGuestLocked ? 'Beau Moore Photography' : 'Street Capture';
+      document.getElementById('scModalTitle').textContent = scGuestLocked ? 'Where Should I Send Your Photos?' : 'Log Street Subject';
+      document.getElementById('scHeaderControls').classList.toggle('hidden', scGuestLocked);
+      document.getElementById('scGuestIntro').classList.toggle('hidden', !scGuestLocked);
+      document.getElementById('scPrivateFields').classList.toggle('hidden', scGuestLocked);
+      document.getElementById('scGuestLockFooter').classList.toggle('hidden', !scGuestLocked);
+      document.getElementById('scSubmitBtn').textContent = scGuestLocked ? 'Send Me My Portraits ✨' : 'Save Contact & Stamp Time';
+    }
+
+    function openGuestPinUnlock(targetAction) {
+      scPinTargetAction = targetAction;
+      scPinReturnStep = targetAction === 'details' ? 'thanks' : 'form';
+      document.getElementById('scUnlockPinInput').value = '';
+      document.getElementById('scUnlockPinErr').classList.add('hidden');
+      showStreetModalStep('pin');
+    }
+
+    function cancelGuestPinUnlock() {
+      document.getElementById('scUnlockPinInput').value = '';
+      document.getElementById('scUnlockPinErr').classList.add('hidden');
+      showStreetModalStep(scPinReturnStep);
+    }
+
+    function clearGuestUnlockPin() {
+      document.getElementById('scUnlockPinInput').value = '';
+      document.getElementById('scUnlockPinErr').classList.add('hidden');
+    }
+
+    function tapGuestUnlockDigit(d) {
+      const inp = document.getElementById('scUnlockPinInput');
+      if (inp.value.length >= 4) return;
+      inp.value += d;
+      document.getElementById('scUnlockPinErr').classList.add('hidden');
+      if (inp.value.length === 4) {
+        if (inp.value === STUDIO_PIN) {
+          scGuestLocked = false;
+          scGuestMode = false;
+          applyStreetGuestModeUI();
+          if (scPinTargetAction === 'details' && scLastSavedContactId) {
+            openPostCaptureDetails(scLastSavedContactId);
+          } else {
+            showStreetModalStep('form');
+          }
+        } else {
+          document.getElementById('scUnlockPinErr').classList.remove('hidden');
+          setTimeout(() => { inp.value = ''; }, 320);
+        }
+      }
+    }
+
+    function openPostCaptureDetails(contactId) {
+      const c = (state.streetContacts || []).find(x => x.id === contactId);
+      if (!c) { closeModal('streetContactModal'); return; }
+      scLastSavedContactId = c.id;
+      document.getElementById('scModalEyebrow').textContent = 'Photographer Notes';
+      document.getElementById('scModalTitle').textContent = 'Add Visual Details & Filename';
+      document.getElementById('scPostSummary').textContent = `${c.name} · ${c.contact}`;
+      document.getElementById('scPostTime').textContent = c.timeStamp || '';
+      document.getElementById('scPostLook').value = c.look || '';
+      document.getElementById('scPostFilename').value = c.filename || '';
+      showStreetModalStep('post');
+      setTimeout(() => document.getElementById('scPostLook').focus(), 80);
+    }
+
+    function savePostCaptureDetails(e) {
+      e.preventDefault();
+      const c = (state.streetContacts || []).find(x => x.id === scLastSavedContactId);
+      if (c) {
+        c.look = document.getElementById('scPostLook').value.trim();
+        c.filename = document.getElementById('scPostFilename').value.trim();
+        saveState();
+      }
+      finishPostCaptureDetails(false);
+    }
+
+    function finishPostCaptureDetails(skipped = false) {
+      closeModal('streetContactModal');
+      renderStreet();
+      showToast(skipped ? 'Contact saved — you can add details anytime' : 'Visual details & filename saved!');
+    }
+
+    function setScChannel(ch) {
+      scChannel = ch;
+      ['instagram', 'phone', 'email'].forEach(k => {
+        const btn = document.getElementById(`scChanBtn-${k}`);
+        if (!btn) return;
+        btn.className = k === ch
+          ? 'py-2 rounded-xl border text-xs font-medium bg-ink text-paper border-ink transition-colors'
+          : 'py-2 rounded-xl border text-xs font-medium bg-paper text-muted border-line hover:text-ink transition-colors';
+      });
+      const inp = document.getElementById('scContact');
+      if (ch === 'instagram') { inp.type = 'text'; inp.placeholder = '@instagram_handle'; }
+      else if (ch === 'phone') { inp.type = 'tel'; inp.placeholder = '04XX XXX XXX'; }
+      else { inp.type = 'email'; inp.placeholder = 'name@example.com'; }
+    }
+
+    function saveStreetContact(e) {
+      e.preventDefault();
+      const now = new Date();
+      const timeLabel = now.toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' });
+      const dateLabel = now.toLocaleDateString('en-AU', { day: 'numeric', month: 'short' });
+      let contact = document.getElementById('scContact').value.trim();
+      if (scChannel === 'instagram' && contact && !contact.startsWith('@') && !contact.startsWith('http')) {
+        contact = '@' + contact.replace(/^@+/, '');
+      }
+
+      const newRec = {
+        id: 'sc_' + Date.now(),
+        createdAt: now.toISOString(),
+        timeStamp: `${dateLabel} · ${timeLabel}`,
+        name: document.getElementById('scName').value.trim(),
+        channel: scChannel,
+        contact,
+        reelOk: document.getElementById('scReelOk').checked,
+        look: scGuestLocked ? '' : document.getElementById('scLook').value.trim(),
+        filename: scGuestLocked ? '' : document.getElementById('scFilename').value.trim(),
+        galleryUrl: '',
+        status: 'Captured'
+      };
+
+      state.streetContacts.unshift(newRec);
+      scLastSavedContactId = newRec.id;
+      saveState();
+      renderStreet();
+
+      if (scGuestLocked) {
+        document.getElementById('scModalEyebrow').textContent = 'Beau Moore Photography';
+        document.getElementById('scModalTitle').textContent = 'All Done!';
+        document.getElementById('scThanksHeading').textContent = `You’re All Set, ${newRec.name}!`;
+        showStreetModalStep('thanks');
+      } else {
+        closeModal('streetContactModal');
+        showToast('Street contact saved with timestamp!');
+      }
+    }
+
+    function updateStreetContactField(id, field, val) {
+      const c = (state.streetContacts || []).find(x => x.id === id);
+      if (!c) return;
+      c[field] = String(val ?? '').trim();
+      saveState();
+      if (field === 'status') renderStreet();
+    }
+
+    function buildStreetDeliveryMessage(c) {
+      const linkText = c.galleryUrl || '[Paste 1-Tap Gallery Link from Studio Admin]';
+      return `Hey ${c.name}! Great meeting you out today — here are your portraits from earlier ✨
+
+Tap here to view & download them: ${linkText}
+
+There’s also a private $50 off perk waiting inside your gallery (valid for 14 days) if you’d ever like to book a full golden-hour or 35mm film session. If you post any, feel free to tag @beaumoorephotography — I’d love to share it as a Collaborator too! — Beau`;
+    }
+
+    function buildAdminPrefillGalleryUrl(c) {
+      const dateIso = (c.createdAt || new Date().toISOString()).slice(0, 10);
+      const params = new URLSearchParams({
+        admin: '',
+        newgal: '1',
+        client: c.name || '',
+        title: c.name ? `Street Portraits — ${c.name}` : 'Impromptu Street Portraits',
+        limit: '0',
+        offer: '1',
+        date: dateIso
+      });
+      return `https://beaumoorephotography.com.au/?${params.toString()}`;
+    }
+
+    function copyStreetDeliveryMsg(id) {
+      const c = (state.streetContacts || []).find(x => x.id === id);
+      if (!c) return;
+      copyText(buildStreetDeliveryMessage(c), `Delivery message copied for ${c.name}!`);
+    }
+
+    function deleteStreetContact(id) {
+      state.streetContacts = (state.streetContacts || []).filter(x => x.id !== id);
+      saveState();
+      renderStreet();
+      showToast('Contact removed');
+    }
+
+    function openStreetScriptModal() {
+      document.getElementById('gmEyebrow').textContent = '60-Second Impromptu Script';
+      document.getElementById('gmTitle').textContent = 'Stranger Portrait Approach';
+      document.getElementById('gmBody').innerHTML = `
+        <div class="bg-paper border border-line rounded-xl p-4 space-y-2 text-xs sm:text-sm">
+          <p class="text-ink leading-relaxed">“Hey, sorry to interrupt — I’m a portrait photographer shooting a street series today and your style / the light here is killer. Mind if I grab 3 quick portraits? Takes 60 seconds and I’ll send them to you tonight.”</p>
+        </div>
+        <ol class="space-y-2 text-xs sm:text-sm text-ink/90">
+          <li><strong>1. Hit GoPro record</strong> 10 seconds before approaching (stop right after walking away).</li>
+          <li><strong>2. Shoot 3 clean beats:</strong> Natural posture → Walking / glancing away → Tight close-up (couples: forehead touch or laughing).</li>
+          <li><strong>3. Close the loop:</strong> Show the back of the camera immediately, tap your NFC card to their phone, grab IG/mobile, and deliver 2–3 edited shots that SAME afternoon via a 0-proof gallery + $50 Off VIP link.</li>
+        </ol>
+      `;
+      openModal('guideModal');
+    }
+
+    function openConceptFormModal(conceptId = null) {
+      const c = conceptId ? state.concepts.find(x => x.id === conceptId) : null;
+      document.getElementById('conceptFormHeading').textContent = c ? 'Edit Creative Concept' : 'Add Creative Concept';
+      document.getElementById('cfId').value = c ? c.id : '';
+      document.getElementById('cfTitle').value = c ? c.title : '';
+      document.getElementById('cfStatus').value = c ? c.status : 'Idea';
+      document.getElementById('cfGear').value = c ? (c.gear || '') : '';
+      document.getElementById('cfLocation').value = c ? (c.location || '') : '';
+      document.getElementById('cfNotes').value = c ? (c.notes || '') : '';
+      document.getElementById('cfImageUrl').value = c ? (c.imageUrl || '') : '';
+      document.getElementById('cfR2Path').value = c ? (c.r2Path || '') : '';
+      updateConceptFormPreview();
+      openModal('conceptFormModal');
+    }
+
+    function updateConceptFormPreview() {
+      const url = document.getElementById('cfImageUrl').value;
+      const box = document.getElementById('cfPreviewBox');
+      const btn = document.getElementById('cfRemoveImgBtn');
+      if (url) {
+        box.innerHTML = `<img src="${esc(url)}" class="w-full h-full object-cover" />`;
+        btn.classList.remove('hidden');
+      } else {
+        box.textContent = 'No mood photo';
+        btn.classList.add('hidden');
+      }
+    }
+
+    function clearConceptFormPhoto() {
+      document.getElementById('cfImageUrl').value = '';
+      document.getElementById('cfR2Path').value = '';
+      updateConceptFormPreview();
+    }
+
+    async function handleConceptPhotoSelect(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      showUploadModal('Uploading Concept Photo', 1, 1, file.name, 45);
+      try {
+        const res = await uploadReferenceToWorker(file, 'references/concepts');
+        document.getElementById('cfImageUrl').value = res.url;
+        document.getElementById('cfR2Path').value = res.r2Path;
+        updateConceptFormPreview();
+        hideUploadModal();
+        showToast('Concept photo uploaded!');
+      } catch (err) {
+        hideUploadModal();
+        showToast(err.message || 'Upload failed.');
+        if (String(err.message || '').includes('ADMIN_SECRET')) openModal('syncModal');
+      }
+      e.target.value = '';
+    }
+
+    function saveConceptForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('cfId').value;
+      const item = {
+        id: id || ('con_' + Date.now()),
+        title: document.getElementById('cfTitle').value.trim(),
+        status: document.getElementById('cfStatus').value,
+        gear: document.getElementById('cfGear').value.trim(),
+        location: document.getElementById('cfLocation').value.trim(),
+        notes: document.getElementById('cfNotes').value.trim(),
+        imageUrl: document.getElementById('cfImageUrl').value.trim(),
+        r2Path: document.getElementById('cfR2Path').value.trim()
+      };
+      if (id) {
+        const idx = state.concepts.findIndex(x => x.id === id);
+        if (idx !== -1) state.concepts[idx] = item;
+      } else {
+        state.concepts.unshift(item);
+      }
+      saveState();
+      closeModal('conceptFormModal');
+      renderStreet();
+      showToast(id ? 'Concept updated!' : 'Concept added!');
+    }
+
+    async function deleteConcept(id) {
+      const c = state.concepts.find(x => x.id === id);
+      if (!c) return;
+      state.concepts = state.concepts.filter(x => x.id !== id);
+      saveState();
+      renderStreet();
+      if (c.r2Path || c.imageUrl) await deleteReferenceFromWorker(c.r2Path || c.imageUrl);
+      showToast('Concept removed');
+    }
+
+    function renderStreet() {
+      const roles = [
+        { k: 'man', label: '1 Man (3 poses)' },
+        { k: 'woman', label: '1 Woman (3 poses)' },
+        { k: 'couple', label: '1 Couple (3 poses)' }
+      ];
+      document.getElementById('streetTrioButtons').innerHTML = roles.map(r => {
+        const on = Boolean(state.streetTrio[r.k]);
+        return `
+          <button type="button" onclick="toggleStreetTrio('${r.k}')" class="px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors ${on ? 'bg-sageSoft border-sage/40 text-sage' : 'bg-paper border-line text-ink hover:border-bronze/50'}">
+            ${on ? '✓ ' : ''}${r.label}
+          </button>
+        `;
+      }).join('');
+
+      const contacts = state.streetContacts || [];
+      const countPill = document.getElementById('streetContactsCountPill');
+      if (countPill) countPill.textContent = `${contacts.length} logged`;
+      const cWrap = document.getElementById('streetContactsList');
+      if (cWrap) {
+        if (!contacts.length) {
+          cWrap.innerHTML = `<div class="bg-paper border border-dashed border-lineStrong rounded-xl p-6 text-center text-xs text-muted">No street subjects logged yet. After shooting someone’s 3 poses, tap <strong>+ Log Person</strong> (or <strong>Hand Phone to Them</strong>) to stamp the exact time and capture their handle or number.</div>`;
+        } else {
+          const statuses = ['Captured', 'Edited', 'Sent'];
+          cWrap.innerHTML = contacts.map(c => {
+            const cleanPhone = c.channel === 'phone' ? c.contact.replace(/[^+\d]/g, '') : '';
+            const cleanIg = c.channel === 'instagram' ? c.contact.replace(/^@+/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/.*$/, '') : '';
+            const smsHref = cleanPhone ? `sms:${cleanPhone}?&body=${encodeURIComponent(buildStreetDeliveryMessage(c))}` : '';
+            const igHref = cleanIg ? `https://instagram.com/${encodeURIComponent(cleanIg)}` : '';
+            const mailHref = c.channel === 'email' ? `mailto:${encodeURIComponent(c.contact)}?subject=${encodeURIComponent('Your Portraits from Today — Beau Moore Photography')}&body=${encodeURIComponent(buildStreetDeliveryMessage(c))}` : '';
+            const stCls = c.status === 'Sent' ? 'bg-sageSoft text-sage border-sage/35' : c.status === 'Edited' ? 'bg-bronzeSoft text-bronze border-bronze/30' : 'bg-paper text-muted border-line';
+            return `
+              <div class="bg-paper border border-line rounded-xl p-4 space-y-3">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div class="space-y-0.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-sm font-semibold text-ink">${esc(c.name)}</span>
+                      <span class="text-[11px] font-mono text-bronze bg-bronzeSoft px-2 py-0.5 rounded-md">${esc(c.contact)}</span>
+                      <span class="text-[10px] font-mono text-muted">${esc(c.timeStamp || '')}</span>
+                      ${c.reelOk ? '<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-sageSoft text-sage">Reel OK</span>' : '<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-subtle text-muted">Photos Only</span>'}
+                    </div>
+                    <div class="pt-1">
+                      <input type="text" value="${esc(c.look || '')}" onchange="updateStreetContactField('${esc(c.id)}', 'look', this.value)" placeholder="+ Add visual details / outfit cue..." class="w-full max-w-xs bg-transparent hover:bg-card focus:bg-card border border-transparent hover:border-line focus:border-bronze rounded-lg px-2 py-0.5 text-xs text-ink placeholder-muted/70 focus:outline-none transition-colors" />
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <select onchange="updateStreetContactField('${esc(c.id)}', 'status', this.value)" class="text-[11px] font-medium px-2.5 py-1 rounded-lg border focus:outline-none ${stCls}">
+                      ${statuses.map(s => `<option value="${s}" ${c.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                    <button type="button" onclick="deleteStreetContact('${esc(c.id)}')" class="text-muted hover:text-terra text-xs px-1.5 py-1" title="Remove">✕</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input type="text" value="${esc(c.filename || '')}" onchange="updateStreetContactField('${esc(c.id)}', 'filename', this.value)" placeholder="Frame # / Filename (e.g. DSC04821)" class="bg-card border border-line focus:border-bronze rounded-lg px-3 py-1.5 text-[11px] font-mono text-ink focus:outline-none" />
+                  <input type="url" value="${esc(c.galleryUrl || '')}" onchange="updateStreetContactField('${esc(c.id)}', 'galleryUrl', this.value)" placeholder="Paste 1-Tap Gallery Link from Studio Admin..." class="bg-card border border-line focus:border-bronze rounded-lg px-3 py-1.5 text-[11px] text-ink focus:outline-none" />
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                  <a href="${esc(buildAdminPrefillGalleryUrl(c))}" target="_blank" rel="noopener" class="text-[11px] font-medium bg-bronzeSoft hover:bg-bronze/15 border border-bronze/25 text-bronze px-3 py-1.5 rounded-lg transition-colors">Create Gallery ↗</a>
+                  <button type="button" onclick="copyStreetDeliveryMsg('${esc(c.id)}')" class="text-[11px] font-medium bg-ink hover:bg-ink/90 text-paper px-3 py-1.5 rounded-lg transition-colors">Copy Delivery DM</button>
+                  ${smsHref ? `<a href="${esc(smsHref)}" class="text-[11px] font-medium bg-sageSoft text-sage px-3 py-1.5 rounded-lg">Open SMS ↗</a>` : ''}
+                  ${igHref ? `<a href="${esc(igHref)}" target="_blank" rel="noopener" class="text-[11px] font-medium bg-card border border-line text-ink px-3 py-1.5 rounded-lg">Open IG ↗</a>` : ''}
+                  ${mailHref ? `<a href="${esc(mailHref)}" class="text-[11px] font-medium bg-card border border-line text-ink px-3 py-1.5 rounded-lg">Open Email ↗</a>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      document.getElementById('streetWatchGrid').innerHTML = STREET_WATCH.map(item => {
+        const done = state.streetChecks.includes(item.id);
+        return `
+          <div class="p-3.5 rounded-xl border flex items-start gap-3 transition-colors ${done ? 'bg-sageSoft/45 border-sage/30' : 'bg-paper border-line'}">
+            <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleStreetWatch('${esc(item.id)}')" class="mt-0.5 w-4 h-4 accent-sage rounded cursor-pointer shrink-0" />
+            <div onclick="openStreetWatchGuide('${esc(item.id)}')" class="flex-1 min-w-0 cursor-pointer">
+              <div class="text-xs sm:text-sm font-medium ${done ? 'line-through text-muted' : 'text-ink'}">${esc(item.title)}</div>
+              <p class="text-[11px] text-muted mt-0.5 leading-snug">${esc(item.short)}</p>
+            </div>
+            <button type="button" onclick="openStreetWatchGuide('${esc(item.id)}')" class="text-[11px] font-medium text-bronze hover:underline shrink-0">Tip →</button>
+          </div>
+        `;
+      }).join('');
+
+      const filter = document.getElementById('conceptStatusFilter')?.value || 'All';
+      const list = (state.concepts || []).filter(c => filter === 'All' || c.status === filter);
+      const grid = document.getElementById('conceptsGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full bg-card border border-line rounded-2xl p-8 text-center text-xs text-muted">No concepts in this filter. Tap <strong>+ Add Concept</strong> to save a creative shoot idea.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(c => {
+        const stCls = c.status === 'Shot' ? 'bg-sageSoft text-sage' : c.status === 'Planned' ? 'bg-bronzeSoft text-bronze' : 'bg-subtle text-muted';
+        return `
+          <div class="bg-card border border-line rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div>
+              ${c.imageUrl ? `<img src="${esc(c.imageUrl)}" alt="${esc(c.title)}" class="w-full h-44 object-cover border-b border-line" />` : ''}
+              <div class="p-5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full ${stCls}">${esc(c.status)}</span>
+                  <div class="flex items-center gap-2 text-xs">
+                    <button type="button" onclick="openConceptFormModal('${esc(c.id)}')" class="text-muted hover:text-ink">Edit</button>
+                    <button type="button" onclick="deleteConcept('${esc(c.id)}')" class="text-muted hover:text-terra">✕</button>
+                  </div>
+                </div>
+                <h3 class="font-serif text-2xl font-medium text-ink leading-snug">${esc(c.title)}</h3>
+                ${c.gear || c.location ? `<p class="text-[11px] text-bronze font-medium">${esc([c.gear, c.location].filter(Boolean).join(' · '))}</p>` : ''}
+                <p class="text-xs text-muted leading-relaxed">${esc(c.notes)}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------- BACKUP --------------------
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `beaumoore-field-companion-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('Backup downloaded!');
+    }
+
+    function importBackup(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = { ...getDefaultState(), ...parsed };
+          saveState();
+          renderAll();
+          closeModal('backupModal');
+          showToast('Backup restored!');
+        } catch (_) {
+          showToast('Invalid JSON file.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function renderAll() {
+      renderActiveShoot();
+      if (activeTab === 'vault') renderVault();
+      if (activeTab === 'cues') renderCues();
+      if (activeTab === 'street') renderStreet();
+    }
+
+    // -------------------- PWA MANIFEST & BOOTSTRAP --------------------
+    function injectPwaManifest() {
+      try {
+        const manifest = {
+          name: 'Beau Moore — Field Companion',
+          short_name: 'BM Field',
+          start_url: window.location.href,
+          display: 'standalone',
+          background_color: '#FAF8F4',
+          theme_color: '#FAF8F4'
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (_) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      injectPwaManifest();
+      loadState();
+      loadDeviceConfigUI();
+      switchTab('shoot');
+      cloudPull(true);
+    });
+  </script>
+</body>
+</html>
